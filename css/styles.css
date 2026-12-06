@@ -2062,12 +2062,11 @@ hr {
     margin-bottom: 0;
   }
 
-  /* Tools run nearly to the screen edges: inset by two thirds of the
-     header's 20px side inset, icons spread evenly across */
+  /* Tools spread evenly across the width, 28px in from each screen edge */
   .side .side-facts > .side-fact--tools {
     justify-self: stretch;
-    margin-left: calc(40px / 3 - var(--page-pad-x));
-    margin-right: calc(40px / 3 - var(--page-pad-x));
+    margin-left: calc(28px - var(--page-pad-x));
+    margin-right: calc(28px - var(--page-pad-x));
   }
 
   .tools-list.tools-list--grid.tools-list--rune {
