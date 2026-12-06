@@ -59,7 +59,7 @@
   <link rel="preload" href="fonts/DalaFlodaArabic-Medium-Web.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/Cargo-DiatypePlusVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/PPEditorialNew-Italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=378">
+  <link rel="stylesheet" href="css/styles.css?v=379">
 </head>
 <body>
 
@@ -166,11 +166,11 @@
     <aside class="intro-portrait project-reel" aria-label="Recent work">
       <p class="section-title reel-heading">Some recent work I&rsquo;m proud of:</p>
       <div class="reel-slides">
-        <a class="reel-slide reel-slide--dark is-active" href="https://www.instagram.com/p/Dd7UKFxnDL1/?img_index=1" target="_blank" rel="noopener">
+        <a class="reel-slide reel-slide--dark is-active" href="https://www.instagram.com/p/Dd7UKFxnDL1/?img_index=1">
           <span class="reel-media"><video src="images/projects/stridekick.mp4" poster="images/projects/stridekick-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Stridekick 3D sneaker icon spinning"></video></span>
           <span class="reel-label">Stridekick 3D Icons</span>
         </a>
-        <a class="reel-slide" href="https://www.instagram.com/legacyprorodeo/" target="_blank" rel="noopener">
+        <a class="reel-slide" href="https://www.instagram.com/legacyprorodeo/">
           <span class="reel-media reel-media--flip">
             <img src="images/projects/legacy/lpr-1.jpg" alt="Mongo vs Noah Lee NFR matchup card" class="is-on">
             <img src="images/projects/legacy/lpr-2.jpg" alt="No Flakin Excuse poster" loading="lazy">
@@ -181,20 +181,19 @@
           </span>
           <span class="reel-label">Legacy Pro Rodeo / Bar L5</span>
         </a>
-        <a class="reel-slide" href="https://www.atletico.pt/en" target="_blank" rel="noopener">
+        <a class="reel-slide" href="https://www.atletico.pt/en">
           <span class="reel-media reel-media--shot"><video src="images/projects/atletico.mp4" poster="images/projects/atletico-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Scrolling through the Atlético CP website"></video></span>
           <span class="reel-label">Atlético CP Website</span>
         </a>
-        <a class="reel-slide" href="https://www.curvapt.com/" target="_blank" rel="noopener">
+        <a class="reel-slide" href="https://www.curvapt.com/">
           <span class="reel-media reel-media--shot"><video src="images/projects/curva.mp4" poster="images/projects/curva-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Scrolling through the Curva website"></video></span>
           <span class="reel-label">Curva Website</span>
         </a>
-        <a class="reel-slide" href="https://www.coworking.fyi/" target="_blank" rel="noopener">
+        <a class="reel-slide" href="https://www.coworking.fyi/">
           <span class="reel-media reel-media--shot"><video src="images/projects/coworking.mp4" poster="images/projects/coworking-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Moving around the Co–Working website"></video></span>
           <span class="reel-label">Co–Working Website</span>
         </a>
       </div>
-      <button class="reel-close" type="button"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg><span>Close</span></button>
     </aside>
 
     <div class="side side--right">
@@ -496,8 +495,9 @@
   });
   reel.addEventListener("focusout", function () { paused = false; });
 
+  var phone = window.matchMedia("(max-width: 900px)");
   setInterval(function () {
-    if (reel.querySelector(".is-stacked")) return;
+    if (phone.matches) return; // phones get a swipe carousel instead
     if (!paused && !document.hidden) land(pile[pile.length - 1]);
   }, 3000);
 })();
@@ -556,27 +556,6 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
   window.addEventListener("scroll", function () { if (spread) layout(); }, { passive: true });
   window.addEventListener("resize", function () { if (spread) layout(); });
-})();
-
-// Phones and touch screens (no hover): the first tap on the pile lays every
-// project out in one column to scroll through; tapping a card then opens it
-(function () {
-  var box = document.querySelector(".reel-slides");
-  if (!box || window.matchMedia("(hover: hover) and (min-width: 901px)").matches) return;
-  var closer = document.querySelector(".reel-close");
-  var heading = document.querySelector(".reel-heading");
-
-  box.addEventListener("click", function (e) {
-    if (box.classList.contains("is-stacked")) return;
-    e.preventDefault();
-    box.classList.add("is-stacked");
-  });
-
-  if (closer) closer.addEventListener("click", function () {
-    box.classList.remove("is-stacked");
-    var top = (heading || box).getBoundingClientRect().top;
-    if (top < 0) (heading || box).scrollIntoView({ block: "start" });
-  });
 })();
 
 // Slides with several stills flip through them like a stop-motion loop

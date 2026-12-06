@@ -1938,52 +1938,42 @@ hr {
   }
 }
 
-/* Phones and touch screens: a tap lays the pile out in one column with the
-   names showing; tapping a card opens its project. Close folds it back */
-.reel-slides.is-stacked {
-  display: flex;
-  flex-direction: column;
-  gap: 1.1rem;
-  aspect-ratio: auto;
-}
+/* Phones: the pile becomes a swipe carousel. Each card is sized so the
+   first one fills most of the width and a quarter of the next peeks in at
+   the right edge of the screen; names show since there's no hover */
+@media (max-width: 900px) {
+  .reel-slides {
+    display: flex;
+    gap: 0.75rem;
+    aspect-ratio: auto;
+    margin-right: calc(-1 * var(--page-pad-x));
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
 
-.reel-slides.is-stacked .reel-slide {
-  position: relative;
-  top: auto;
-  left: auto;
-  width: 100%;
-  z-index: auto !important;
-  animation: none;
-  transform: rotate(calc(var(--r) * 0.5));
-  transition: none;
-}
+  .reel-slides::-webkit-scrollbar {
+    display: none;
+  }
 
-.reel-slides.is-stacked .reel-label {
-  opacity: 1;
-}
+  .reel-slide {
+    position: relative;
+    top: auto;
+    left: auto;
+    flex: 0 0 calc((100% - 0.75rem) / 1.25);
+    width: auto;
+    z-index: auto !important;
+    transform: none;
+    transition: none;
+    animation: none !important;
+    scroll-snap-align: start;
+  }
 
-.reel-close {
-  display: none;
-  align-items: center;
-  gap: 0.4rem;
-  margin: 0.9rem -0.5rem 0 auto;
-  padding: 0.3rem 0.5rem;
-  border: 0;
-  border-radius: 6px;
-  background: none;
-  font-family: "Diatype Variable", sans-serif;
-  font-size: 0.9rem;
-  line-height: 1.35;
-  color: rgba(0, 0, 0, 0.85);
-  cursor: pointer;
-}
-
-.reel-slides.is-stacked + .reel-close {
-  display: flex;
-}
-
-.reel-close:focus-visible {
-  background: var(--link-highlight);
+  .reel-slide .reel-label {
+    opacity: 1;
+  }
 }
 
 @media (max-width: 900px) {
@@ -2004,4 +1994,9 @@ hr {
 /* Always a light page, even with the phone in dark mode */
 :root {
   color-scheme: only light;
+}
+
+/* Close only exists while the Experience panel is open */
+.drawer:not([open]) .drawer-close {
+  display: none;
 }
