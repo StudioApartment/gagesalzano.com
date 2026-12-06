@@ -554,6 +554,11 @@
   box.addEventListener("mouseleave", close);
   veil.addEventListener("click", close);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  // Project links open in the same tab: fold the cards back when leaving,
+  // and when Back brings the page out of the browser's cache, so the
+  // pile is ready to spread again on the next hover
+  window.addEventListener("pagehide", close);
+  window.addEventListener("pageshow", function (e) { if (e.persisted) close(); });
   window.addEventListener("scroll", function () { if (spread) layout(); }, { passive: true });
   window.addEventListener("resize", function () { if (spread) layout(); });
 })();
