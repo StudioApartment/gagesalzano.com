@@ -160,8 +160,10 @@ a:active { opacity: 0.7; }
   /* Pulled up past the top edge of the window a little; the blank paper
      under the drawing is tucked under the headline */
   margin: -2.5rem auto -3.5rem;
+  /* Grey, contrast and brightening are baked into the GIF: a CSS
+     brightness() above 1 pushed the paper past white, and iPhones then
+     showed it as HDR, dimming the rest of the page to grey */
   mix-blend-mode: multiply;
-  filter: grayscale(1) contrast(1.35) brightness(1.08);
 }
 
 /* Taurus badge for the SIGN: slot; multiply drops its white background */
@@ -1946,7 +1948,11 @@ hr {
     display: flex;
     gap: 0.75rem;
     aspect-ratio: auto;
-    margin-right: calc(-1 * var(--page-pad-x));
+    /* Runs to both edges of the screen; the padding keeps the first card
+       lined up with the page and is where the cards snap to */
+    margin: -0.6rem calc(-1 * var(--page-pad-x));
+    padding: 0.6rem 0 0.6rem var(--page-pad-x);
+    scroll-padding-left: var(--page-pad-x);
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
@@ -1965,7 +1971,9 @@ hr {
     flex: 0 0 calc((100% - 0.75rem) / 1.25);
     width: auto;
     z-index: auto !important;
-    transform: none;
+    /* Each card keeps its own slight tilt from the pile; the carousel's
+       top and bottom padding leaves room for the corners */
+    transform: rotate(var(--r));
     transition: none;
     animation: none !important;
     scroll-snap-align: start;
@@ -1991,12 +1999,78 @@ hr {
   }
 }
 
-/* Always a light page, even with the phone in dark mode */
+/* Always a light page, even with the phone in dark mode, and never HDR
+   brighter-than-white in images or video, which dims the page on iPhones */
 :root {
   color-scheme: only light;
+  dynamic-range-limit: standard;
 }
 
 /* Close only exists while the Experience panel is open */
 .drawer:not([open]) .drawer-close {
   display: none;
+}
+
+/* No snapping while the carousel drifts on its own */
+.reel-slides.is-drifting {
+  scroll-snap-type: none;
+}
+
+/* Phones: From, Based in, Sign and Char class share one centred row
+   (the two outer fr columns take the slack); everything else spans the
+   full width */
+@media (max-width: 900px) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr) auto auto minmax(0, 1fr);
+    grid-template-areas:
+      "header header header header"
+      "portrait portrait portrait portrait"
+      ". places signs ."
+      "tools tools tools tools"
+      "practice practice practice practice"
+      "quotes quotes quotes quotes"
+      "threads threads threads threads";
+    column-gap: 0;
+  }
+
+  .side .side-facts > .side-fact-pair,
+  .side--right .side-facts > .side-fact-stack {
+    justify-self: center;
+    align-self: start;
+    gap: 0 0.9rem;
+    margin: 0;
+  }
+
+  .side--right .side-facts > .side-fact-stack {
+    margin-left: 0.9rem;
+  }
+
+  .side-fact-pair .section-title,
+  .side-fact-stack .section-title {
+    white-space: nowrap;
+  }
+
+  .side .side-facts .based-image,
+  .side--right .char-image {
+    height: 3.4rem;
+  }
+
+  .side--right .side-fact-stack .sign-image {
+    width: 7rem;
+    height: auto;
+    margin-top: 0.9rem;
+    margin-bottom: 0;
+  }
+
+  /* Tools run nearly to the screen edges: inset by two thirds of the
+     header's 20px side inset, icons spread evenly across */
+  .side .side-facts > .side-fact--tools {
+    justify-self: stretch;
+    margin-left: calc(40px / 3 - var(--page-pad-x));
+    margin-right: calc(40px / 3 - var(--page-pad-x));
+  }
+
+  .tools-list.tools-list--grid.tools-list--rune {
+    justify-content: space-between;
+  }
 }

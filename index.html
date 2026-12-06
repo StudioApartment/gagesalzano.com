@@ -59,7 +59,7 @@
   <link rel="preload" href="fonts/DalaFlodaArabic-Medium-Web.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/Cargo-DiatypePlusVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/PPEditorialNew-Italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=379">
+  <link rel="stylesheet" href="css/styles.css?v=384">
 </head>
 <body>
 
@@ -156,7 +156,7 @@
 </div>
 
 <div class="container">
-  <img class="site-logo" src="images/logo-gs-anim.gif?v=2" alt="Gage Salzano" width="312" height="360">
+  <img class="site-logo" src="images/logo-gs-anim.gif?v=3" alt="Gage Salzano" width="312" height="360">
 
   <section class="intro">
     <div class="intro-header">
@@ -556,6 +556,52 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
   window.addEventListener("scroll", function () { if (spread) layout(); }, { passive: true });
   window.addEventListener("resize", function () { if (spread) layout(); });
+})();
+
+// Phones: the project carousel drifts slowly on its own. Touching it stops
+// the drift (it picks up again after a few quiet seconds); at the end it
+// waits a beat and glides back to the first card
+(function () {
+  var box = document.querySelector(".reel-slides");
+  if (!box || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var phone = window.matchMedia("(max-width: 900px)");
+  var SPEED = 22; // pixels per second
+  var pos = 0, last = 0, holdUntil = 0, visible = true, rewinding = false;
+
+  function hold() {
+    holdUntil = performance.now() + 5000;
+    box.classList.remove("is-drifting");
+  }
+  ["touchstart", "pointerdown", "wheel"].forEach(function (type) {
+    box.addEventListener(type, hold, { passive: true });
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; }).observe(box);
+  }
+
+  function step(now) {
+    var dt = Math.min(now - (last || now), 100) / 1000;
+    last = now;
+    if (phone.matches && visible && !document.hidden && now > holdUntil && !rewinding) {
+      if (!box.classList.contains("is-drifting")) {
+        box.classList.add("is-drifting");
+        pos = box.scrollLeft;
+      }
+      var max = box.scrollWidth - box.clientWidth;
+      if (pos >= max - 1) {
+        rewinding = true;
+        setTimeout(function () {
+          box.scrollTo({ left: 0, behavior: "smooth" });
+          setTimeout(function () { pos = 0; rewinding = false; }, 1200);
+        }, 1500);
+      } else {
+        pos = Math.min(max, pos + SPEED * dt);
+        box.scrollLeft = pos;
+      }
+    }
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
 })();
 
 // Slides with several stills flip through them like a stop-motion loop
