@@ -2074,3 +2074,16 @@ hr {
     justify-content: space-between;
   }
 }
+
+/* Phones: a little more air above the work heading, under the carousel
+   and above Full Portfolio */
+@media (max-width: 900px) {
+  .intro-portrait.project-reel {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .side--right .side-facts > .side-fact--practice {
+    margin-top: 1.75rem;
+  }
+}
