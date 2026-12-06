@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48">
+      <rect width="48" height="48" fill="#000"/>
+      <g fill="#fff" stroke="#fff"><text x="24" y="33.8" text-anchor="middle" stroke="none" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="27" font-weight="700" font-style="normal" letter-spacing="-1">Ps</text></g>
+    </mask>
+  </defs>
+  <rect width="48" height="48" fill="#000" mask="url(#m)"/><rect x="1" y="1" width="46" height="46" fill="none" stroke="#000" stroke-width="2"/>
+</svg>

@@ -58,178 +58,258 @@
   <link rel="preload" href="fonts/DalaFlodaArabic-Medium-Web.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/Cargo-DiatypePlusVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/PPEditorialNew-Italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=253">
+  <link rel="stylesheet" href="css/styles.css?v=377">
 </head>
 <body>
 
+<!-- Outside .container so it's inset from the window edge, not the 1400px column -->
+<a class="top-email" href="mailto:me@gagesalzano.com"><span>me@gagesalzano.com</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg></a>
+
+<!-- Experience (backstory): toggle sits top left (mirrors Email); the panel opens above the page -->
+<div class="backstory backstory--top">
+  <details class="drawer">
+    <summary class="drawer-toggle drawer-toggle--corner"><svg class="drawer-glyph" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="12.5" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M3 12.5h18"/></svg><span>Experience</span></summary>
+
+    <div class="drawer-panel">
+      <div class="timeline">
+        <div class="timeline-item">
+          <span class="timeline-date">(1986-2004)</span>
+          <img src="images/AOL-logo.png" alt="AOL">
+          Grew up in <a href="https://maps.app.goo.gl/Ko3u6KMEwzeQFgz67" target="_blank">New Castle, Pa</a> listening to Sublime mp3s and tinkering with VB punter UI, ASCII art for WaReZ groups & designing video game review sites with my buds.
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-date">(2004-2008)</span>
+          <img src="images/edinboro-logo.jpg" alt="Edinboro">
+          Studied Graphic Design at Edinboro University of PA <em>Now <a href="https://www.pennwest.edu" target="_blank">PennWest</a></em>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-date">(2009)</span>
+          <img src="images/steelers-logo.png" alt="Pittsburgh">
+          Designed microwebsites & capital campaigns at Mind Over Media
+          <br><span class="timeline-clients">Grove City College, Penn State & Colorado School of Mines</span>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-date">(2010-2011)</span>
+          <img src="images/steelers-logo.png" alt="Pittsburgh">
+          Created digital & print campaigns at Smith Brothers Advertising
+          <br><span class="timeline-clients">Heinz, Bagel Bites, Drumstick & Del Monte</span>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-date">(2011-2012)</span>
+          <img src="images/bulls-logo.png" alt="Chicago">
+          Branded and designed desktop & mobile apps at <a href="https://doejo.com/" target="_blank">Doejo</a>
+          <br><span class="timeline-clients">For a bunch of early-stage startups & a lot of GroupOn wannabes</span>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-date">(2012-2017)</span>
+          <img src="images/bulls-logo.png" alt="Chicago">
+          Helped start <a class="timeline-mark" href="https://www.nelsoncash.com/" target="_blank"><span class="timeline-icon" aria-hidden="true"><img src="images/org-nelsoncash.png?v=2" alt=""></span>Nelson Cash,</a> a full service digital creative agency
+          <br><span class="timeline-clients">Formed a design & marketing agency in Chicago that grew to 25+ people.</span>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-date">(2017-Present)</span>
+          <img src="images/yankees-logo.png" alt="NYC">
+          Started <a class="timeline-mark" href="https://studioapt.co/" target="_blank"><span class="timeline-icon timeline-icon--round" aria-hidden="true"><video src="images/avatar-b2.mp4" poster="images/avatar-b2-poster.jpg" autoplay muted loop playsinline preload="metadata"></video></span>Studio Apt</a> a brand identity, motion & UX agency.
+          <span class="timeline-clients">Square, JLL, CBRE, ShopCatalog</span>
+        </div>
+
+        <div class="timeline-item timeline-item--dot">
+          <span class="timeline-date">(2017-2025)</span>
+          <a class="timeline-mark" href="https://www.kinhq.com" target="_blank"><span class="timeline-icon" aria-hidden="true"><img src="images/org-kin.png" alt=""></span>Kin</a>
+          <span class="timeline-clients">Led product & marketing design for KinHR through a successful exit to Wagepoint.</span>
+        </div>
+
+        <div class="timeline-item timeline-item--dot">
+          <span class="timeline-date">(2021-2025)</span>
+          <a class="timeline-mark" href="https://www.deskpass.com" target="_blank"><span class="timeline-icon" aria-hidden="true"><img src="images/org-deskpass.jpg" alt=""></span>Deskpass</a>
+          <span class="timeline-clients">Scaled design from a handful of cities to hundreds.</span>
+        </div>
+
+        <div class="timeline-item timeline-item--dot">
+          <span class="timeline-date">(2022-2025)</span>
+          <a class="timeline-mark" href="https://www.laetro.com" target="_blank"><span class="timeline-icon timeline-icon--round" aria-hidden="true"><img src="images/org-laetro.png?v=3" alt=""></span>Laetro</a>
+          <span class="timeline-clients">Rebranded and supported design across many project teams.</span>
+        </div>
+
+        <div class="timeline-item timeline-item--dot">
+          <span class="timeline-date">(2024-2026)</span>
+          <a class="timeline-mark" href="https://caughtinsouthie.com/" target="_blank"><span class="timeline-icon" aria-hidden="true"><img src="images/org-cis.png?v=3" alt=""></span>Caught in Southie</a>
+          <span class="timeline-clients">Built a brand system for neighborhood expansion and ongoing marketing support.</span>
+        </div>
+
+        <div class="timeline-item timeline-item--dot">
+          <span class="timeline-date">(2026-Present)</span>
+          <a class="timeline-mark" href="https://www.ruca.co" target="_blank"><span class="timeline-icon" aria-hidden="true"><img src="images/org-ruca.png" alt=""></span>Ruca</a>
+          <span class="timeline-clients">Helping lead creative direction across distributed teams for organizations Atlético CP, NetApp and Circle/USDC.</span>
+        </div>
+      </div>
+      <button class="drawer-close" type="button"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg><span>Close</span></button>
+    </div>
+  </details>
+</div>
+
 <div class="container">
+  <img class="site-logo" src="images/logo-gs-anim.gif?v=2" alt="Gage Salzano" width="312" height="360">
+
   <section class="intro">
     <div class="intro-header">
-      <p class="intro-lede"><span class="lede-line"><em class="lede-copy">I am a graphic agitator based in</em> <span class="lede-city">Gotham City</span><em class="lede-copy">, leading</em> <a class="lede-link" href="https://www.studioapt.co" target="_blank" rel="noopener"><span class="lede-mark"><span class="lede-icon lede-icon--studio" aria-hidden="true"><img src="images/studioapt-mark.png" alt=""></span><span class="lede-title">Studio Apt</span></span></a> <em class="lede-copy">to help organizations like</em> <a class="lede-link" href="https://www.ruca.co" target="_blank" rel="noopener"><span class="lede-mark"><span class="lede-icon" aria-hidden="true"><img src="images/org-ruca.png" alt=""></span><span class="lede-title">Ruca</span></span></a>, <a class="lede-link" href="https://homelessfund.org" target="_blank" rel="noopener"><span class="lede-mark"><span class="lede-icon lede-icon--hcef" aria-hidden="true"><img src="images/org-hcef.png?v=4" alt=""></span><span class="lede-title">HCEF Pittsburgh</span></span></a>, <a class="lede-link" href="https://www.stridekick.com" target="_blank" rel="noopener"><span class="lede-mark"><span class="lede-icon" aria-hidden="true"><img src="images/org-stridekick.jpg" alt=""></span><span class="lede-title">Stridekick</span></span></a>, <em class="lede-copy">and</em> <a class="lede-link" href="https://www.enough2026.org" target="_blank" rel="noopener"><span class="lede-mark"><span class="lede-icon" aria-hidden="true"><img src="images/org-enough.png?v=2" alt=""></span><span class="lede-title">ENOUGH</span></span></a> <em class="lede-copy">make the world a better place.</em></span></p>
-      <p class="closing-prompt"><a href="mailto:me@gagesalzano.com">Is that you?</a></p>
+      <p class="intro-lede"><span class="lede-line"><em class="lede-copy">I help people define and magnify their vision through brand strategy, visual identity, web applications &amp; animation.</em></span></p>
     </div>
 
-    <aside class="intro-portrait">
-      <figure class="portrait-figure">
-        <div class="portrait-reveal">
-          <img
-            class="portrait-base"
-            src="images/bioimage_display.jpg"
-            srcset="images/bioimage_display.jpg 900w, images/bioimage_display_2x.jpg 1400w"
-            sizes="(max-width: 900px) 100vw, 42vw"
-            alt="Gage Salzano at Coney Island">
-          <img
-            class="portrait-alt"
-            src="images/portrait-theylive.png?v=3"
-            alt=""
-            aria-hidden="true"
-            decoding="async">
-        </div>
-      </figure>
+    <aside class="intro-portrait project-reel" aria-label="Recent work">
+      <p class="section-title reel-heading">Some recent work I&rsquo;m proud of:</p>
+      <div class="reel-slides">
+        <a class="reel-slide reel-slide--dark is-active" href="https://www.instagram.com/p/Dd7UKFxnDL1/?img_index=1" target="_blank" rel="noopener">
+          <span class="reel-media"><video src="images/projects/stridekick.mp4" poster="images/projects/stridekick-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Stridekick 3D sneaker icon spinning"></video></span>
+          <span class="reel-label">Stridekick 3D Icons</span>
+        </a>
+        <a class="reel-slide" href="https://www.instagram.com/legacyprorodeo/" target="_blank" rel="noopener">
+          <span class="reel-media reel-media--flip">
+            <img src="images/projects/legacy/lpr-1.jpg" alt="Mongo vs Noah Lee NFR matchup card" class="is-on">
+            <img src="images/projects/legacy/lpr-2.jpg" alt="No Flakin Excuse poster" loading="lazy">
+            <img src="images/projects/legacy/lpr-3.jpg" alt="Red Tom saddle bronc card" loading="lazy">
+            <img src="images/projects/legacy/lpr-4.jpg" alt="Hootchy vs Ryker bull riding poster" loading="lazy">
+            <img src="images/projects/legacy/lpr-5.jpg" alt="Line-Up poster, Wilderness Circuit Finals" loading="lazy">
+            <img src="images/projects/legacy/lpr-6.jpg" alt="Bar L5 and Legacy Pro Rodeo marks" loading="lazy">
+          </span>
+          <span class="reel-label">Legacy Pro Rodeo / Bar L5</span>
+        </a>
+        <a class="reel-slide" href="https://www.atletico.pt/en" target="_blank" rel="noopener">
+          <span class="reel-media reel-media--shot"><video src="images/projects/atletico.mp4" poster="images/projects/atletico-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Scrolling through the Atlético CP website"></video></span>
+          <span class="reel-label">Atlético CP Website</span>
+        </a>
+        <a class="reel-slide" href="https://www.curvapt.com/" target="_blank" rel="noopener">
+          <span class="reel-media reel-media--shot"><video src="images/projects/curva.mp4" poster="images/projects/curva-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Scrolling through the Curva website"></video></span>
+          <span class="reel-label">Curva Website</span>
+        </a>
+        <a class="reel-slide" href="https://www.coworking.fyi/" target="_blank" rel="noopener">
+          <span class="reel-media reel-media--shot"><video src="images/projects/coworking.mp4" poster="images/projects/coworking-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Moving around the Co–Working website"></video></span>
+          <span class="reel-label">Co–Working Website</span>
+        </a>
+      </div>
     </aside>
 
-    <a class="threads-post" id="threads-post" href="https://www.threads.com/@gagesalzano/post/Dfr1pQ-ICdZ" target="_blank" rel="noopener">
-      <span class="threads-label">
-        <span class="threads-byline">shitposting on</span>
-        <span class="threads-meta">
-          <img src="images/threads-logo.png" alt="">
-          <span class="threads-handle">gagesalzano</span>
+    <div class="side side--right">
+      <div class="side-facts">
+        <!-- Sign: with Char class: under it -->
+        <div class="side-fact-stack">
+          <div class="side-fact">
+            <p class="section-title">Sign:</p>
+            <img class="sign-image" src="images/sign-taurus.png" alt="Taurus" width="700" height="97">
+          </div>
+          <div class="side-fact side-fact--char">
+            <p class="section-title">Char class:</p>
+            <a class="char-link" href="https://en.wikipedia.org/wiki/Millennials" target="_blank" rel="noopener"><img class="char-image" src="images/char-class-trolls.jpg" alt="Troll doll pencil toppers (Millennial)" width="354" height="360" loading="lazy"></a>
+          </div>
+        </div>
+        <div class="side-fact side-fact--practice">
+          <p class="section-title">Full Portfolio:</p>
+          <a class="practice-link" href="https://www.studioapt.co" target="_blank" rel="noopener">
+            <video class="practice-logo" src="images/avatar-b2.mp4" poster="images/avatar-b2-poster.jpg" width="192" height="192" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+            <span class="practice-name"><img class="practice-wordmark" src="images/studioapt-logotype.svg" alt="Studio Apt" width="99" height="16"></span>
+          </a>
+        </div>
+      </div>
+
+      <a class="threads-post" id="threads-post" href="https://www.threads.com/@gagesalzano/post/Dfr1pQ-ICdZ" target="_blank" rel="noopener">
+        <span class="threads-label">
+          <span class="threads-byline">shitposting</span>
+          <span class="threads-meta">
+            <img src="images/threads-logo.png" alt="">
+            <span class="threads-handle">gagesalzano</span>
+          </span>
         </span>
-      </span>
-      <span class="threads-quote" id="threads-quote"><span class="hang">“</span><span class="threads-quote-text" aria-live="polite">did you know Frank Ocean has an italian son named Frankie Jr</span>”</span>
-    </a>
+        <span class="threads-quote" id="threads-quote"><span class="hang">“</span><span class="threads-quote-text" aria-live="polite">did you know Frank Ocean has an italian son named Frankie Jr</span>”</span>
+      </a>
+    </div>
+
+    <div class="side side--left">
+      <div class="side-facts">
+        <!-- From: and Based in: side by side -->
+        <div class="side-fact-pair">
+          <div class="side-fact">
+            <p class="section-title">From:</p>
+            <a class="from-link" href="https://en.wikipedia.org/wiki/New_Castle,_Pennsylvania" target="_blank" rel="noopener"><img class="based-image from-image" src="images/from-keystone.png" alt="Pennsylvania keystone" width="482" height="462"></a>
+          </div>
+          <div class="side-fact">
+            <p class="section-title">Based in:</p>
+            <img class="based-image" src="images/based-ny.png" alt="New York" width="213" height="240">
+          </div>
+        </div>
+        <div class="side-fact side-fact--tools">
+          <p class="section-title">Tools:</p>
+          <!-- One-colour square icons live in images/tools-rune/; the original app icons
+               are still in images/ as tool-*.png / tool-*.svg -->
+          <ul class="tools-list tools-list--grid tools-list--rune" aria-label="Tools of the trade">
+            <li class="tool-slot tool-slot--icon" data-name="Adobe Photoshop"><img src="images/tools-rune/photoshop.svg" width="24" height="24" alt="Adobe Photoshop" loading="lazy"></li>
+            <li class="tool-slot tool-slot--icon" data-name="Adobe Lightroom"><img src="images/tools-rune/lightroom.svg" width="24" height="24" alt="Adobe Lightroom" loading="lazy"></li>
+            <li class="tool-slot tool-slot--icon" data-name="Adobe Illustrator"><img src="images/tools-rune/illustrator.svg" width="24" height="24" alt="Adobe Illustrator" loading="lazy"></li>
+            <li class="tool-slot tool-slot--icon" data-name="Adobe InDesign"><img src="images/tools-rune/indesign.svg" width="24" height="24" alt="Adobe InDesign" loading="lazy"></li>
+            <li class="tool-slot tool-slot--icon" data-name="Adobe After Effects"><img src="images/tools-rune/aftereffects.svg" width="24" height="24" alt="Adobe After Effects" loading="lazy"></li>
+            <li class="tool-slot tool-slot--web" data-name="Adobe Firefly"><img src="images/tools-rune/firefly.svg" width="24" height="24" alt="Adobe Firefly" loading="lazy"></li>
+            <li class="tool-slot tool-slot--web" data-name="ChatGPT"><img src="images/tools-rune/chatgpt.svg" width="24" height="24" alt="ChatGPT" loading="lazy"></li>
+            <li class="tool-slot tool-slot--icon" data-name="Claude"><img src="images/tools-rune/claude.svg" width="24" height="24" alt="Claude" loading="lazy"></li>
+            <li class="tool-slot tool-slot--icon" data-name="Cursor"><img src="images/tools-rune/cursor.svg" width="24" height="24" alt="Cursor" loading="lazy"></li>
+            <li class="tool-slot tool-slot--icon" data-name="Figma"><img src="images/tools-rune/figma.svg" width="24" height="24" alt="Figma" loading="lazy"></li>
+            <li class="tool-slot tool-slot--web" data-name="Figma Weave"><img src="images/tools-rune/weave.svg" width="28" height="24" alt="Figma Weave" loading="lazy"></li>
+            <li class="tool-slot tool-slot--web" data-name="Flora"><img src="images/tools-rune/flora.svg" width="24" height="24" alt="Flora" loading="lazy"></li>
+            <li class="tool-slot tool-slot--icon" data-name="Sublime Text"><img src="images/tools-rune/sublime.svg" width="24" height="24" alt="Sublime Text" loading="lazy"></li>
+            <li class="tool-slot tool-slot--web tool-slot--padded" data-name="GitHub"><img src="images/tools-rune/github.svg" width="25" height="24" alt="GitHub" loading="lazy"></li>
+            <li class="tool-slot tool-slot--icon" data-name="iA Writer"><img src="images/tools-rune/writer.png" width="24" height="24" alt="iA Writer" loading="lazy"></li>
+            <li class="tool-slot tool-slot--web" data-name="iPhone"><img src="images/tools-rune/camera.svg" width="24" height="24" alt="iPhone" loading="lazy"></li>
+            <li class="tool-slot tool-slot--web" data-name="iMessage"><img src="images/tools-rune/imessage.png" width="27" height="24" alt="iMessage" loading="lazy"></li>
+            <li class="tool-slot tool-slot--icon" data-name="Notes"><img src="images/tools-rune/notes.svg" width="24" height="24" alt="Notes" loading="lazy"></li>
+            <li class="tool-slot tool-slot--web tool-slot--padded" data-name="SharePoint"><img src="images/tools-rune/sharepoint.svg" width="25" height="24" alt="SharePoint" loading="lazy"></li>
+            <li class="tool-slot tool-slot--icon" data-name="Word"><img src="images/tools-rune/word.svg" width="28" height="24" alt="Word" loading="lazy"></li>
+            <li class="tool-slot tool-slot--icon" data-name="PowerPoint"><img src="images/tools-rune/powerpoint.svg" width="30" height="24" alt="PowerPoint" loading="lazy"></li>
+            <li class="tool-slot tool-slot--web tool-slot--small" data-name="Gmail"><img src="images/tools-rune/gmail.svg" width="24" height="18" alt="Gmail" loading="lazy"></li>
+            <li class="tool-slot tool-slot--web" data-name="Google Drive"><img src="images/tools-rune/drive.svg" width="24" height="24" alt="Google Drive" loading="lazy"></li>
+            <li class="tool-slot tool-slot--web" data-name="Google Slides"><img src="images/tools-rune/slides.svg" width="18" height="24" alt="Google Slides" loading="lazy"></li>
+            <li class="tool-slot tool-slot--web" data-name="Keynote"><img src="images/tools-rune/keynote.svg" width="19" height="24" alt="Keynote" loading="lazy"></li>
+            <li class="tool-slot tool-slot--web" data-name="Canva"><img src="images/tools-rune/canva.svg" width="24" height="24" alt="Canva" loading="lazy"></li>
+            <li class="tool-slot tool-slot--web" data-name="Instagram"><img src="images/tools-rune/instagram.svg" width="24" height="24" alt="Instagram" loading="lazy"></li>
+            <li class="tool-slot tool-slot--web" data-name="Pinterest"><img src="images/tools-rune/pinterest.svg" width="24" height="24" alt="Pinterest" loading="lazy"></li>
+            <li class="tool-slot tool-slot--web tool-slot--small" data-name="Are.na"><img src="images/tools-rune/arena.svg" width="24" height="18" alt="Are.na" loading="lazy"></li>
+            <li class="tool-slot tool-slot--web" data-name="ZYN"><img src="images/tools-rune/zyn.svg" width="24" height="24" alt="ZYN" loading="lazy"></li>
+            <li class="tool-slot tool-slot--web tool-slot--wordmark" data-name="Zig-Zag"><img src="images/tools-rune/zigzag.png" width="24" height="8" alt="Zig-Zag" loading="lazy"></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="testimonials" aria-label="Testimonials">
+        <div class="testimonial">
+          <p class="testimonial-quote">"I missed my chance working with Gage once, and it took nearly ten years to get my next chance. It was worth the wait. The lesson here is that you'd be hard pressed to find a better designer and also a human."</p>
+          <p class="testimonial-author">– Sam Rosen, Founder</p>
+          <div class="testimonial-logos">
+            <img src="images/deskpass-logo.png" alt="Deskpass">
+            <img src="images/one-design-logo.png" alt="One Design Company">
+          </div>
+        </div>
+
+        <div class="testimonial">
+          <p class="testimonial-quote">"Gage is a creative savant. Strategically, conceptually, and executionally. He wields the finest taste with a brilliantly humble collaborative style that sets him apart from all of the creatives I know."</p>
+          <p class="testimonial-author">— Brett Willms, Founder</p>
+          <div class="testimonial-logos">
+            <img src="images/laetro-stacked-logo.png" alt="Laetro">
+            <img src="images/indeed-logo.png" alt="Indeed">
+            <img src="images/google-logo.png" alt="Google">
+            <img src="images/gusto-logo.png" alt="Gusto">
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
+
 
   <main class="content">
 
-    <p class="section-title section-title--highlights">HIGHLIGHTS</p>
 
-    <div class="clients-grid" aria-label="Organizations I've helped">
-      <a href="https://www.nelsoncash.com" target="_blank" class="client-card">
-        <span class="client-icon"><img src="images/org-nelsoncash.png?v=2" alt="Nelson Cash"></span>
-        <span class="client-meta">
-          <span class="client-name">Nelson Cash</span>
-          <span class="client-date">(2012-2017)</span>
-        </span>
-        <span class="client-desc">Formed a design & marketing agency in Chicago that grew to 25+ people.</span>
-      </a>
-
-      <a href="https://www.kinhq.com" target="_blank" class="client-card">
-        <span class="client-icon"><img src="images/org-kin.png" alt="Kin"></span>
-        <span class="client-meta">
-          <span class="client-name">Kin</span>
-          <span class="client-date">(2017-2025)</span>
-        </span>
-        <span class="client-desc">Led product & marketing design for KinHR through a successful exit to Wagepoint.</span>
-      </a>
-
-      <a href="https://www.deskpass.com" target="_blank" class="client-card">
-        <span class="client-icon"><img class="app-icon" src="images/org-deskpass.jpg" alt="Deskpass"></span>
-        <span class="client-meta">
-          <span class="client-name">Deskpass</span>
-          <span class="client-date">(2021-2025)</span>
-        </span>
-        <span class="client-desc">Scaled design from a handful of cities to hundreds.</span>
-      </a>
-
-      <a href="https://www.laetro.com" target="_blank" class="client-card">
-        <span class="client-icon client-icon--round"><img src="images/org-laetro.png?v=3" alt="Laetro"></span>
-        <span class="client-meta">
-          <span class="client-name">Laetro</span>
-          <span class="client-date">(2022-2025)</span>
-        </span>
-        <span class="client-desc">Rebranded and supported design across many project teams.</span>
-      </a>
-
-      <a href="https://caughtinsouthie.com/" target="_blank" class="client-card">
-        <span class="client-icon"><img src="images/org-cis.png?v=3" alt="Caught in Southie"></span>
-        <span class="client-meta">
-          <span class="client-name">Caught in Southie</span>
-          <span class="client-date">(2024-2026)</span>
-        </span>
-        <span class="client-desc">Built a brand system for neighborhood expansion and ongoing marketing support.</span>
-      </a>
-    </div>
-
-    <div class="bg-testimonials">
-      <div class="bg-col">
-        <p class="section-title">BACKSTORY:</p>
-
-        <div class="timeline">
-          <div class="timeline-item">
-            <span class="timeline-date">(1986-2004)</span>
-            <img src="images/AOL-logo.png" alt="AOL">
-            Grew up in <a href="https://maps.app.goo.gl/Ko3u6KMEwzeQFgz67" target="_blank">New Castle, Pa</a> listening to Sublime mp3s and tinkering with VB punter UI, ASCII art for WaReZ groups & designing video game review sites with my buds.
-          </div>
-
-          <div class="timeline-item">
-            <span class="timeline-date">(2004-2008)</span>
-            <img src="images/edinboro-logo.jpg" alt="Edinboro">
-            Studied Graphic Design at Edinboro University of PA <em>Now <a href="https://www.pennwest.edu" target="_blank">PennWest</a></em>
-          </div>
-
-          <div class="timeline-item">
-            <span class="timeline-date">(2009)</span>
-            <img src="images/steelers-logo.png" alt="Pittsburgh">
-            Designed microwebsites & capital campaigns at Mind Over Media
-            <br><span class="timeline-clients">Grove City College, Penn State & Colorado School of Mines</span>
-          </div>
-
-          <div class="timeline-item">
-            <span class="timeline-date">(2010-2011)</span>
-            <img src="images/steelers-logo.png" alt="Pittsburgh">
-            Created digital & print campaigns at Smith Brothers Advertising
-            <br><span class="timeline-clients">Heinz, Bagel Bites, Drumstick & Del Monte</span>
-          </div>
-
-          <div class="timeline-item">
-            <span class="timeline-date">(2011-2012)</span>
-            <img src="images/bulls-logo.png" alt="Chicago">
-            Branded and designed desktop & mobile apps at <a href="https://doejo.com/" target="_blank">Doejo</a>
-            <br><span class="timeline-clients">For a bunch of early-stage startups & a lot of GroupOn wannabes</span>
-          </div>
-
-          <div class="timeline-item">
-            <span class="timeline-date">(2012-2017)</span>
-            <img src="images/bulls-logo.png" alt="Chicago">
-            Helped start <a href="https://www.nelsoncash.com/" target="_blank">Nelson Cash,</a> a full service digital creative agency
-            <br><span class="timeline-clients">Google, YouTube & The United Center</span>
-          </div>
-
-          <div class="timeline-item">
-            <span class="timeline-date">(2018-Present)</span>
-            <img src="images/yankees-logo.png" alt="NYC">
-            Started <a href="https://studioapt.co/" target="_blank">Studio Apt</a> a brand identity, motion & UX agency.
-            <span class="timeline-clients">Square, JLL, CBRE, ShopCatalog</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="testimonials-col">
-
-        <div class="testimonials">
-          <div class="testimonial">
-            <p class="testimonial-quote">"I missed my chance working with Gage once, and it took nearly ten years to get my next chance. It was worth the wait. The lesson here is that you'd be hard pressed to find a better designer and also a human."</p>
-            <p class="testimonial-author">– Sam Rosen, Founder</p>
-            <div class="testimonial-logos">
-              <img src="images/deskpass-logo.png" alt="Deskpass">
-              <img src="images/one-design-logo.png" alt="One Design Company">
-            </div>
-          </div>
-
-          <div class="testimonial">
-            <p class="testimonial-quote">"Gage is a creative savant. Strategically, conceptually, and executionally. He wields the finest taste with a brilliantly humble collaborative style that sets him apart from all of the creatives I know."</p>
-            <p class="testimonial-author">— Brett Willms, Founder</p>
-            <div class="testimonial-logos">
-              <img src="images/laetro-stacked-logo.png" alt="Laetro">
-              <img src="images/indeed-logo.png" alt="Indeed">
-              <img src="images/google-logo.png" alt="Google">
-              <img src="images/gusto-logo.png" alt="Gusto">
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
 
     <p class="footer"><span>Copyright 2026 - All Rights (that we still have) Reserved</span> 🇺🇸 🫨</p>
   </main>
@@ -280,6 +360,238 @@
 })();
 
 (function () {
+  var drawer = document.querySelector(".drawer");
+  if (!drawer) return;
+
+  var toggle = drawer.querySelector(".drawer-toggle");
+  var panel = drawer.querySelector(".drawer-panel");
+  if (!panel.animate) return;
+
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var animation = null;
+
+  // The Close button at the bottom of the panel runs the same toggle
+  var closer = drawer.querySelector(".drawer-close");
+  if (closer) closer.addEventListener("click", function () { toggle.click(); });
+
+  toggle.addEventListener("click", function (event) {
+    if (reducedMotion.matches) return;
+    event.preventDefault();
+
+    // While closing, [open] stays on until the animation ends.
+    var isOpen = drawer.open && !drawer.classList.contains("is-closing");
+    var from = drawer.open ? panel.offsetHeight : 0;
+
+    if (animation) animation.cancel();
+    drawer.classList.toggle("is-closing", isOpen);
+    drawer.open = true;
+
+    var to = isOpen ? 0 : panel.offsetHeight;
+    panel.style.overflow = "hidden";
+    animation = panel.animate(
+      { height: [from + "px", to + "px"], opacity: [from ? 1 : 0, to ? 1 : 0] },
+      { duration: 350, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+    );
+    animation.onfinish = function () {
+      if (isOpen) drawer.open = false;
+      drawer.classList.remove("is-closing");
+      panel.style.overflow = "";
+      animation = null;
+    };
+  });
+})();
+
+// Instagram polaroid stack: on hover the top photo slides off and tucks
+// in at the back, looping through them all
+(function () {
+  var stack = document.querySelector(".gram-stack");
+  if (!stack) return;
+  var cards = Array.prototype.slice.call(stack.children);
+  if (cards.length < 2) return;
+
+  var order = cards.slice();
+  var timer = null;
+  var busy = false;
+  var OUT_MS = 380;
+
+  function layer() {
+    order.forEach(function (card, i) {
+      card.style.zIndex = order.length - i;
+      var link = card.querySelector("a");
+      if (link) link.tabIndex = i === 0 ? 0 : -1;
+    });
+  }
+
+  function shuffle() {
+    if (busy) return;
+    busy = true;
+    var top = order[0];
+    top.classList.add("is-out");
+    setTimeout(function () {
+      order.push(order.shift());
+      layer();
+      top.classList.remove("is-out");
+      busy = false;
+    }, OUT_MS);
+  }
+
+  function start() {
+    if (timer) return;
+    shuffle();
+    timer = setInterval(shuffle, 1300);
+  }
+
+  function stop() {
+    clearInterval(timer);
+    timer = null;
+  }
+
+  layer();
+  stack.addEventListener("mouseenter", start);
+  stack.addEventListener("mouseleave", stop);
+  stack.addEventListener("focusin", start);
+  stack.addEventListener("focusout", stop);
+})();
+
+// Project pile: every few seconds the card at the bottom of the pile is
+// dropped back on top, so the projects look like they keep stacking up
+(function () {
+  var reel = document.querySelector(".project-reel");
+  if (!reel) return;
+  var slides = Array.prototype.slice.call(reel.querySelectorAll(".reel-slide"));
+  if (slides.length < 2) return;
+
+  // Pile from top to bottom: the first project on top, the rest in reverse
+  // so they land in order (2, 3, 4, ...)
+  var pile = [slides[0]].concat(slides.slice(1).reverse());
+  var z = 0;
+  var paused = false;
+
+  function setTop(slide) {
+    pile.splice(pile.indexOf(slide), 1);
+    pile.unshift(slide);
+    slide.style.zIndex = ++z;
+    slides.forEach(function (s) { s.classList.toggle("is-active", s === slide); });
+  }
+
+  // Initial order
+  pile.slice().reverse().forEach(function (s) { s.style.zIndex = ++z; });
+  slides[0].classList.add("is-active");
+
+  function land(slide) {
+    setTop(slide);
+    slide.classList.remove("is-landing");
+    void slide.offsetWidth; // restart the landing animation
+    slide.classList.add("is-landing");
+  }
+
+  reel.addEventListener("mouseenter", function () { paused = true; });
+  reel.addEventListener("mouseleave", function () { paused = false; });
+  reel.addEventListener("focusin", function (e) {
+    paused = true;
+    var slide = e.target.closest(".reel-slide");
+    if (slide && slide !== pile[0]) setTop(slide);
+  });
+  reel.addEventListener("focusout", function () { paused = false; });
+
+  setInterval(function () {
+    if (!paused && !document.hidden) land(pile[pile.length - 1]);
+  }, 3000);
+})();
+
+// Hovering the pile spreads all the projects across almost the whole
+// viewport: three cards on top, two below, as big as the window allows
+(function () {
+  var box = document.querySelector(".reel-slides");
+  if (!box || !window.matchMedia("(hover: hover) and (min-width: 901px)").matches) return;
+  var slides = Array.prototype.slice.call(box.querySelectorAll(".reel-slide"));
+  if (slides.length !== 5) return;
+
+  var veil = document.createElement("span");
+  veil.className = "reel-veil";
+  veil.setAttribute("aria-hidden", "true");
+  box.appendChild(veil);
+
+  var spread = false;
+
+  function layout() {
+    var r = box.getBoundingClientRect();
+    var vw = document.documentElement.clientWidth;
+    var vh = window.innerHeight;
+    var padX = vw * 0.04, padY = vh * 0.06;
+    var gap = Math.max(10, Math.min(vw, vh) * 0.018);
+    // Cards are 4:3 plus a 1px border; fit three across and two down
+    var w = Math.min((vw - 2 * padX - 2 * gap) / 3, ((vh - 2 * padY - gap) / 2 - 2) / 0.75);
+    var h = w * 0.75 + 2;
+    var top = (vh - (2 * h + gap)) / 2;
+    var spots = [];
+    for (var i = 0; i < 3; i++) spots.push([(vw - (3 * w + 2 * gap)) / 2 + i * (w + gap), top]);
+    for (var j = 0; j < 2; j++) spots.push([(vw - (2 * w + gap)) / 2 + j * (w + gap), top + h + gap]);
+    slides.forEach(function (s, k) {
+      s.style.setProperty("--sx", (spots[k][0] - r.left) + "px");
+      s.style.setProperty("--sy", (spots[k][1] - r.top) + "px");
+      s.style.setProperty("--sw", w + "px");
+    });
+  }
+
+  function open() {
+    if (spread) return;
+    layout();
+    spread = true;
+    box.classList.add("is-spread");
+  }
+
+  function close() {
+    if (!spread) return;
+    spread = false;
+    box.classList.remove("is-spread");
+  }
+
+  box.addEventListener("mouseenter", open);
+  box.addEventListener("mouseleave", close);
+  veil.addEventListener("click", close);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  window.addEventListener("scroll", function () { if (spread) layout(); }, { passive: true });
+  window.addEventListener("resize", function () { if (spread) layout(); });
+})();
+
+// Slides with several stills flip through them like a stop-motion loop
+(function () {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll(".reel-media--flip").forEach(function (box) {
+    var frames = box.querySelectorAll("img");
+    if (frames.length < 2) return;
+    var i = 0;
+    setInterval(function () {
+      if (document.hidden) return;
+      frames[i].classList.remove("is-on");
+      i = (i + 1) % frames.length;
+      frames[i].classList.add("is-on");
+    }, 500);
+  });
+})();
+
+(function () {
+  var wrap = document.querySelector(".testimonials");
+  if (!wrap) return;
+
+  // Without JS or with reduced motion, every testimonial stays visible.
+  var items = wrap.querySelectorAll(".testimonial");
+  if (items.length < 2) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var index = 0;
+  items[index].classList.add("is-active");
+  wrap.classList.add("is-cycling");
+
+  setInterval(function () {
+    items[index].classList.remove("is-active");
+    index = (index + 1) % items.length;
+    items[index].classList.add("is-active");
+  }, 8000);
+})();
+
+(function () {
   var postLink = document.getElementById("threads-post");
   var quoteText = document.querySelector(".threads-quote-text");
   if (!postLink || !quoteText) return;
@@ -322,6 +634,46 @@
     });
 })();
 </script>
+
+
+<!-- Saved for later: the Coney Island portrait with its hover reveal.
+     Move the <aside> back into .intro (in place of .project-reel) to restore it. -->
+<!-- Saved for later: "The gram" Instagram polaroid stack (styles and script still in place).
+     Move the <div class="side-fact"> back into .side--right .side-facts to restore it. -->
+<template id="saved-gram">
+        <div class="side-fact">
+          <p class="gram-head"><span class="section-title">The gram:</span> <a class="gram-handle" href="https://www.instagram.com/gagesalzano/" target="_blank" rel="noopener">@gagesalzano</a></p>
+          <ul class="gram-stack" aria-label="Instagram photos">
+            <li><a href="https://www.instagram.com/p/DgIhIaPFO3C/" target="_blank" rel="noopener"><img src="images/ig/DgIhIaPFO3C.jpg" alt="Stadium crowd" width="240" height="240" loading="lazy"></a></li>
+            <li><a href="https://www.instagram.com/p/De8H0qAlBmG/" target="_blank" rel="noopener"><img src="images/ig/De8H0qAlBmG.jpg" alt="Gallery landscape print" width="240" height="240" loading="lazy"></a></li>
+            <li><a href="https://www.instagram.com/p/De64-GzlHBZ/" target="_blank" rel="noopener"><img src="images/ig/De64-GzlHBZ.jpg" alt="House lit up at night" width="240" height="240" loading="lazy"></a></li>
+            <li><a href="https://www.instagram.com/p/DdHzbAnCRxb/" target="_blank" rel="noopener"><img src="images/ig/DdHzbAnCRxb.jpg" alt="Casa da Imprensa" width="240" height="240" loading="lazy"></a></li>
+            <li><a href="https://www.instagram.com/p/DXOD3W3jdC5/" target="_blank" rel="noopener"><img src="images/ig/DXOD3W3jdC5.jpg" alt="Orange-lit brick wall" width="240" height="240" loading="lazy"></a></li>
+            <li><a href="https://www.instagram.com/p/DcHrfVIiedS/" target="_blank" rel="noopener"><img src="images/ig/DcHrfVIiedS.jpg" alt="Marsh under blue sky" width="240" height="240" loading="lazy"></a></li>
+          </ul>
+        </div>
+</template>
+
+<template id="saved-portrait">
+    <aside class="intro-portrait">
+      <figure class="portrait-figure">
+        <div class="portrait-reveal">
+          <img
+            class="portrait-base"
+            src="images/bioimage_display.jpg"
+            srcset="images/bioimage_display.jpg 900w, images/bioimage_display_2x.jpg 1400w"
+            sizes="(max-width: 900px) 65vw, 28vw"
+            alt="Gage Salzano at Coney Island">
+          <img
+            class="portrait-alt"
+            src="images/portrait-theylive.png?v=3"
+            alt=""
+            aria-hidden="true"
+            decoding="async">
+        </div>
+      </figure>
+    </aside>
+</template>
 
 </body>
 </html>

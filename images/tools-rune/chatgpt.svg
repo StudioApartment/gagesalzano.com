@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48">
+      <rect width="48" height="48" fill="#fff"/>
+      <g transform="translate(24 24) scale(0.95) translate(-24 -24)"><g fill="#000" stroke="#000"><ellipse cx="24" cy="24" rx="14" ry="6.5" fill="none" stroke-width="2.6" transform="rotate(0 24 24)"/><ellipse cx="24" cy="24" rx="14" ry="6.5" fill="none" stroke-width="2.6" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="14" ry="6.5" fill="none" stroke-width="2.6" transform="rotate(120 24 24)"/></g></g>
+    </mask>
+  </defs>
+  <rect width="48" height="48" fill="#000" mask="url(#m)"/>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 48" width="36" height="48">
+  <defs>
+    <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="36" height="48">
+      <rect width="36" height="48" fill="#000"/>
+      <g fill="#fff" stroke="#fff"><path stroke="none" d="M4 0 H25 L36 11 V44 A4 4 0 0 1 32 48 H4 A4 4 0 0 1 0 44 V4 A4 4 0 0 1 4 0 Z"/></g><g fill="#000" stroke="#000"><path stroke="none" d="M25 0 V8 A3 3 0 0 0 28 11 H36 V13 H27 A4 4 0 0 1 23 9 V0 Z"/><rect x="7" y="21" width="22" height="16" rx="1" stroke="none"/></g><g fill="#fff" stroke="#fff"><rect x="10" y="24" width="16" height="10" stroke="none"/></g>
+    </mask>
+  </defs>
+  <rect width="36" height="48" fill="#000" mask="url(#m)"/>
+</svg>

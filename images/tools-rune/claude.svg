@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48">
+      <rect width="48" height="48" fill="#fff"/>
+      <g fill="#000" stroke="#000"><line x1="24" y1="24" x2="36.87" y2="25.81" stroke-width="2.6" stroke-linecap="round"/><line x1="24" y1="24" x2="31.88" y2="30.16" stroke-width="2.6" stroke-linecap="round"/><line x1="24" y1="24" x2="29.24" y2="36.98" stroke-width="2.6" stroke-linecap="round"/><line x1="24" y1="24" x2="22.68" y2="33.41" stroke-width="2.6" stroke-linecap="round"/><line x1="24" y1="24" x2="16.30" y2="33.85" stroke-width="2.6" stroke-linecap="round"/><line x1="24" y1="24" x2="14.26" y2="27.93" stroke-width="2.6" stroke-linecap="round"/><line x1="24" y1="24" x2="10.14" y2="22.05" stroke-width="2.6" stroke-linecap="round"/><line x1="24" y1="24" x2="16.91" y2="18.46" stroke-width="2.6" stroke-linecap="round"/><line x1="24" y1="24" x2="19.50" y2="12.87" stroke-width="2.6" stroke-linecap="round"/><line x1="24" y1="24" x2="25.53" y2="13.11" stroke-width="2.6" stroke-linecap="round"/><line x1="24" y1="24" x2="32.31" y2="13.36" stroke-width="2.6" stroke-linecap="round"/><line x1="24" y1="24" x2="33.27" y2="20.25" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="24" r="3" stroke="none"/></g>
+    </mask>
+  </defs>
+  <rect width="48" height="48" fill="#000" mask="url(#m)"/>
+</svg>

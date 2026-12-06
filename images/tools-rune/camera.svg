@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48">
+      <rect width="48" height="48" fill="#000"/>
+      <g transform="translate(-11.888 -14.056) scale(1.4953)"><g fill="#fff" stroke="#fff"><path stroke="none" d="M24 19 C26.5 17 32 16.5 35 20.5 C31.5 22.8 31 30 36.5 32.5 C35 37 31.8 41.5 28.6 41.5 C26.8 41.5 26.2 40.4 24 40.4 C21.8 40.4 21.2 41.5 19.4 41.5 C15.5 41.5 11.5 33.5 11.5 28.2 C11.5 21 16 17.5 19.5 17.5 C21.5 17.5 22.6 18.6 24 19 Z"/><path stroke="none" d="M24.2 16.6 C23.9 12.9 26.6 9.8 30.2 9.4 C30.4 13 27.7 16.3 24.2 16.6 Z"/></g></g>
+    </mask>
+  </defs>
+  <rect width="48" height="48" fill="#000" mask="url(#m)"/>
+</svg>

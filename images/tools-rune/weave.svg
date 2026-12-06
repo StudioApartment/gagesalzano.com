@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 55.51 48" width="55.51" height="48">
+  <defs>
+    <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="55.51" height="48">
+      <rect width="55.51" height="48" fill="#000"/>
+      <g transform="translate(-23.202 -26.903) scale(2.1267)"><g fill="#fff" stroke="#fff"><path stroke="none" transform="translate(5.4 5.4) scale(0.145)" d="M38 50H84.047V151.071H104.977V50H151.023V151.071H171.953V50H218V151.885H184.512V205.667H138.465V151.885H117.535V205.667H71.4883V151.885H38V50Z"/></g></g>
+    </mask>
+  </defs>
+  <rect width="55.51" height="48" fill="#000" mask="url(#m)"/>
+</svg>

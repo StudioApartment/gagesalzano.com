@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48">
+      <rect width="48" height="48" fill="#000"/>
+      <g fill="#fff" stroke="#fff"><rect x="1" y="1" width="46" height="14.5" stroke="none"/><circle cx="3.6" cy="18.6" r="0.85" stroke="none"/><circle cx="6.3" cy="18.6" r="0.85" stroke="none"/><circle cx="9.0" cy="18.6" r="0.85" stroke="none"/><circle cx="11.7" cy="18.6" r="0.85" stroke="none"/><circle cx="14.4" cy="18.6" r="0.85" stroke="none"/><circle cx="17.1" cy="18.6" r="0.85" stroke="none"/><circle cx="19.8" cy="18.6" r="0.85" stroke="none"/><circle cx="22.5" cy="18.6" r="0.85" stroke="none"/><circle cx="25.2" cy="18.6" r="0.85" stroke="none"/><circle cx="27.9" cy="18.6" r="0.85" stroke="none"/><circle cx="30.6" cy="18.6" r="0.85" stroke="none"/><circle cx="33.3" cy="18.6" r="0.85" stroke="none"/><circle cx="36.0" cy="18.6" r="0.85" stroke="none"/><circle cx="38.7" cy="18.6" r="0.85" stroke="none"/><circle cx="41.4" cy="18.6" r="0.85" stroke="none"/><circle cx="44.1" cy="18.6" r="0.85" stroke="none"/><rect x="1" y="26.5" width="46" height="1.3" stroke="none"/><rect x="1" y="33.5" width="46" height="1.3" stroke="none"/><rect x="1" y="40.5" width="46" height="1.3" stroke="none"/></g>
+    </mask>
+  </defs>
+  <rect width="48" height="48" fill="#000" mask="url(#m)"/><rect x="1" y="1" width="46" height="46" fill="none" stroke="#000" stroke-width="2"/>
+</svg>

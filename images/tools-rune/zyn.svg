@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48">
+      <rect width="48" height="48" fill="#000"/>
+      <g fill="#fff" stroke="#fff"><circle cx="24" cy="24" r="24" stroke="none"/></g><g fill="#000" stroke="#000"><text x="24" y="31.5" text-anchor="middle" stroke="none" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="900" letter-spacing="-1" font-style="italic">ZYN</text></g>
+    </mask>
+  </defs>
+  <rect width="48" height="48" fill="#000" mask="url(#m)"/>
+</svg>

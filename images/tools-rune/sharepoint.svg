@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 49.41 48" width="49.41" height="48">
+  <defs>
+    <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="49.41" height="48">
+      <rect width="49.41" height="48" fill="#000"/>
+      <g transform="translate(-9.882 -9.882) scale(1.4118)"><g fill="#fff" stroke="#fff"><circle cx="27" cy="16" r="9" stroke="none"/><circle cx="35" cy="27" r="7" stroke="none"/><circle cx="27" cy="36" r="5" stroke="none"/></g><g fill="#000" stroke="#000"><rect x="5" y="13" width="23" height="23" stroke="none"/></g><g fill="#fff" stroke="#fff"><rect x="7" y="15" width="19" height="19" stroke="none"/></g><g fill="#000" stroke="#000"><text x="16.5" y="29.6" text-anchor="middle" stroke="none" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" font-style="normal" letter-spacing="0">S</text></g></g>
+    </mask>
+  </defs>
+  <rect width="49.41" height="48" fill="#000" mask="url(#m)"/>
+</svg>

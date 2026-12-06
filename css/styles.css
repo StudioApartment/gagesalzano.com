@@ -53,7 +53,7 @@
 :root {
   --page-pad-x: clamp(1.25rem, 4vw, 5rem);
   --page-pad-top: var(--page-pad-x);
-  --page-pad-bottom: clamp(1.5rem, 3vw, 2rem);
+  --page-pad-bottom: 10px;
   --intro-gap: clamp(1.5rem, 4vw, 5rem);
   --intro-line-gap: 1.5rem;
   --intro-lede-size: clamp(1.5rem, 3.8vw, 2.15rem);
@@ -81,8 +81,7 @@ a {
 
 a:active { opacity: 0.7; }
 
-.content a:not(.client-card),
-.closing-prompt a {
+.content a {
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
   text-decoration: underline;
@@ -90,10 +89,8 @@ a:active { opacity: 0.7; }
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.content a:not(.client-card):hover,
-.content a:not(.client-card):focus-visible,
-.closing-prompt a:hover,
-.closing-prompt a:focus-visible {
+.content a:hover,
+.content a:focus-visible {
   color: #000;
   background: var(--link-highlight);
   text-decoration: none;
@@ -105,43 +102,463 @@ a:active { opacity: 0.7; }
 }
 
 .container {
+  position: relative;
   width: 100%;
   max-width: 1400px;
   margin: 0 auto;
-  padding: var(--page-pad-top) var(--page-pad-x) var(--page-pad-bottom);
+  /* No top padding: the logo starts at the very top (see .site-logo);
+     --page-pad-top still spaces the sections below */
+  padding: 0 var(--page-pad-x) var(--page-pad-bottom);
   overflow-x: clip;
+  /* At least one screen tall: logo pinned to the top, copyright to the
+     bottom, and the intro centred in the space between. When the window
+     is too short for all of it, the page simply scrolls. */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.container > .intro {
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.container > .content {
+  flex-shrink: 0;
 }
 
 .intro {
   display: grid;
-  grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
   grid-template-areas:
-    "portrait header"
-    "portrait threads";
+    "header header header"
+    "left portrait right";
   column-gap: var(--intro-gap);
-  row-gap: 0.35rem;
-  align-items: stretch;
+  row-gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: center;
   margin-bottom: 0;
   min-width: 0;
 }
 
 .intro-header {
   grid-area: header;
-  display: flex;
-  flex-direction: column;
-  padding-top: clamp(0rem, 3vw, 3.5rem);
-  padding-right: clamp(0rem, 3vw, 5rem);
+  justify-self: center;
+  width: 100%;
+  max-width: 52rem;
   min-width: 0;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* Hand-drawn mark on paper: multiply drops the paper into the white page */
+.site-logo {
+  display: block;
+  width: auto;
+  /* Animated mark: nine hand-drawn frames on a shared canvas */
+  height: 18rem;
+  /* Pulled up past the top edge of the window a little; the blank paper
+     under the drawing is tucked under the headline */
+  margin: -2.5rem auto -3.5rem;
+  mix-blend-mode: multiply;
+  filter: grayscale(1) contrast(1.35) brightness(1.08);
+}
+
+/* Taurus badge for the SIGN: slot; multiply drops its white background */
+.sign-image {
+  display: block;
+  width: 13rem;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 2.75rem;
+  mix-blend-mode: multiply;
+}
+
+/* NY mark for the BASED IN: slot */
+.based-image {
+  display: block;
+  width: auto;
+  height: 3.25rem;
+  margin-bottom: 2.75rem;
+  mix-blend-mode: multiply;
+}
+
+/* Same height on both sides, with room for a long post, so the centered
+   columns stay level and don't move as the quotes rotate */
+.side {
+  min-width: 0;
+  min-height: 21.5rem;
+}
+
+.side--left {
+  grid-area: left;
+}
+
+/* AGE: and BASED IN: side by side */
+.side-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(1.25rem, 2.5vw, 2.5rem);
+}
+
+/* Each label sits centred over its image */
+.side-fact {
+  text-align: center;
+}
+
+.side .side-fact .based-image,
+.side .side-fact .sign-image,
+.side .side-fact .fact-slot {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Gray stand-in until the Generation image arrives */
+.fact-slot {
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-bottom: 2.75rem;
+  background: #e8e8ed;
+}
+
+/* THE GRAM: label and handle share one line, above a tiny photo grid */
+.gram-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.45em;
+  margin: 0 0 0.75rem;
+}
+
+.side .gram-head .section-title {
+  margin-bottom: 0;
+}
+
+.gram-handle {
+  display: inline-block;
+  font-family: "Diatype Variable", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  color: rgba(0, 0, 0, 0.85);
+  text-decoration: none;
+}
+
+.gram-handle:hover,
+.gram-handle:focus-visible {
+  background: var(--link-highlight);
+}
+
+/* Design Practice: Studio Apt logo with its name to the right */
+.practice-link {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 2.75rem;
+  color: rgba(0, 0, 0, 0.85);
+  text-decoration: none;
+}
+
+.practice-logo {
+  display: block;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: #111;
+  object-fit: cover;
+}
+
+.practice-name {
+  display: block;
+  padding: 0.15rem 0.1rem;
+  line-height: 0;
+}
+
+/* Studio Apt logotype, as used on studioapt.co */
+.practice-wordmark {
+  display: block;
+  width: auto;
+  height: 1rem;
+}
+
+.practice-link:hover .practice-name,
+.practice-link:focus-visible .practice-name {
+  background: var(--link-highlight);
+}
+
+/* Instagram photos as a loose stack of polaroids */
+.gram-stack {
+  position: relative;
+  width: 5.25rem;
+  height: 6.1rem;
+  margin: 0.4rem auto 2.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.gram-stack li {
+  --r: 0deg;
+  --x: 0px;
+  --y: 0px;
+  position: absolute;
+  inset: 0;
+  padding: 0.3rem 0.3rem 1.1rem;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18), 0 4px 10px rgba(0, 0, 0, 0.08);
+  transform: translate(var(--x), var(--y)) rotate(var(--r));
+  transition: transform 0.38s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+.gram-stack li:nth-child(1) { --r: -3deg; }
+.gram-stack li:nth-child(2) { --r: 5deg; --x: 3px; --y: 1px; }
+.gram-stack li:nth-child(3) { --r: -7deg; --x: -3px; --y: 2px; }
+.gram-stack li:nth-child(4) { --r: 2deg; --x: 2px; --y: -2px; }
+.gram-stack li:nth-child(5) { --r: 8deg; --x: -2px; --y: 1px; }
+.gram-stack li:nth-child(6) { --r: -5deg; --x: 1px; --y: -1px; }
+
+/* Top photo sliding off the pile before it tucks in at the back */
+.gram-stack li.is-out {
+  transform: translate(calc(var(--x) + 75%), calc(var(--y) - 12%)) rotate(calc(var(--r) + 14deg));
+}
+
+.gram-stack a {
+  display: block;
+}
+
+.gram-stack img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gram-stack li {
+    transition: none;
+  }
+
+  .gram-stack li.is-out {
+    transform: translate(var(--x), var(--y)) rotate(var(--r));
+  }
+}
+
+.side--right {
+  grid-area: right;
+}
+
+.side .section-title {
+  margin-bottom: 0.4rem;
 }
 
 .intro-portrait {
   grid-area: portrait;
   min-width: 0;
-  padding-left: 0;
+}
+
+/* Rotating project reel in the centre column */
+.project-reel .reel-heading {
+  color: #000;
+  text-align: left;
+  margin-bottom: 0.4rem;
+}
+
+/* Project pile: every card has its own spot and tilt, overlapping the
+   others; the script drops the next project onto the top of the pile */
+.reel-slides {
+  position: relative;
+  aspect-ratio: 4 / 3;
+}
+
+.reel-slide {
+  --top: 0%;
+  --left: 0%;
+  --r: 0deg;
+  position: absolute;
+  overflow: hidden;
+  border-radius: 1.5px;
+  top: var(--top);
+  left: var(--left);
+  width: 80%;
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  background: #fff;
+  transform: rotate(var(--r));
+}
+
+.reel-slide:nth-child(1) { --top: 0%;  --left: 0%;  --r: -2deg; }
+.reel-slide:nth-child(2) { --top: 16%; --left: 19%; --r: 1.6deg; }
+.reel-slide:nth-child(3) { --top: 3%;  --left: 17%; --r: -1deg; }
+.reel-slide:nth-child(4) { --top: 19%; --left: 3%;  --r: 2.2deg; }
+.reel-slide:nth-child(5) { --top: 9%;  --left: 10%; --r: -0.5deg; }
+
+.reel-slide {
+  transition: top 0.45s cubic-bezier(0.2, 0.8, 0.3, 1),
+    left 0.45s cubic-bezier(0.2, 0.8, 0.3, 1),
+    width 0.45s cubic-bezier(0.2, 0.8, 0.3, 1),
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+/* Hovering the pile spreads the cards out (three over two) across almost
+   the whole viewport. The script works out each card's spot in pixels
+   (--sx, --sy, --sw) and adds .is-spread; a white veil fades the page behind */
+.reel-slides.is-spread .reel-slide {
+  top: var(--sy);
+  left: var(--sx);
+  width: var(--sw);
+}
+
+.reel-slides.is-spread .reel-slide:nth-child(1) { --r: -1.2deg; }
+.reel-slides.is-spread .reel-slide:nth-child(2) { --r: 0.8deg; }
+.reel-slides.is-spread .reel-slide:nth-child(3) { --r: -0.6deg; }
+.reel-slides.is-spread .reel-slide:nth-child(4) { --r: 1deg; }
+.reel-slides.is-spread .reel-slide:nth-child(5) { --r: -0.9deg; }
+
+/* Left-to-right stacking while spread, so no card covers a name */
+.reel-slides.is-spread .reel-slide:nth-child(1) { z-index: 2 !important; }
+.reel-slides.is-spread .reel-slide:nth-child(2) { z-index: 3 !important; }
+.reel-slides.is-spread .reel-slide:nth-child(3) { z-index: 4 !important; }
+.reel-slides.is-spread .reel-slide:nth-child(4) { z-index: 5 !important; }
+.reel-slides.is-spread .reel-slide:nth-child(5) { z-index: 6 !important; }
+
+/* The card under the pointer straightens, grows a touch and comes to the front */
+.reel-slides.is-spread .reel-slide:hover {
+  z-index: 11 !important;
+  transform: rotate(0deg) scale(1.03);
+}
+
+/* Hit area + white wash while spread: the veil fills the whole window, so
+   the cards stay spread wherever the pointer goes; click outside a card,
+   press Esc or move the pointer out of the window to close */
+.reel-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: rgba(255, 255, 255, 0.92);
+  transition: opacity 0.35s ease;
+}
+
+.reel-slides.is-spread .reel-veil {
+  pointer-events: auto;
+  opacity: 1;
+}
+
+/* The card that just landed settles onto the pile */
+.reel-slide.is-landing {
+  animation: reel-land 0.6s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+@keyframes reel-land {
+  from {
+    opacity: 0;
+    transform: translateY(-3%) rotate(var(--r)) scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(var(--r));
+  }
+}
+
+.reel-slide .reel-label {
+  z-index: 1;
+}
+
+/* A card shows its project name only while hovered (or focused) */
+.reel-slide .reel-label {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.reel-slide:hover .reel-label,
+.reel-slide:focus-visible .reel-label {
+  opacity: 1;
+}
+
+.reel-media {
   display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #e2e1dc;
+}
+
+.reel-media--shot img,
+.reel-media--shot video {
+  object-position: top center;
+}
+
+.reel-media video,
+.reel-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Stills stacked in one box; the script flips .is-on through them */
+.reel-media--flip {
+  position: relative;
+  display: block;
+  background: #000;
+}
+
+.reel-media--flip img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.reel-media--flip img.is-on {
+  opacity: 1;
+}
+
+/* Slides with dark media: white label so it reads on black */
+.reel-slide--dark .reel-media {
+  background: #000;
+}
+
+/* Zoomed out: the whole video sits smaller in the middle of the black card */
+.reel-slide--dark .reel-media video {
+  width: auto;
+  height: 72%;
+  object-fit: contain;
+}
+
+.reel-slide--dark .reel-label {
+  color: #fff;
+}
+
+.reel-media-note {
+  font-family: "Diatype Variable", sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(0, 0, 0, 0.35);
+}
+
+.reel-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0.25em 0.6em 0.3em;
+  background: #000;
+  white-space: nowrap;
+  font-family: "Diatype Variable", sans-serif;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel-slide.is-landing {
+    animation: none;
+  }
 }
 
 .portrait-figure {
@@ -228,12 +645,10 @@ a:active { opacity: 0.7; }
 }
 
 .threads-post {
-  grid-area: threads;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  align-self: end;
-  gap: 0.85rem;
+  gap: 0.4rem;
   max-width: min(22rem, 100%);
   text-decoration: none;
   color: inherit;
@@ -260,7 +675,7 @@ a:active { opacity: 0.7; }
 .threads-byline {
   display: inline;
   font-family: "Diatype Variable", sans-serif;
-  font-size: 0.9rem;
+  font-size: 0.78rem;
   font-style: normal;
   font-weight: 400;
   line-height: 1.35;
@@ -273,7 +688,7 @@ a:active { opacity: 0.7; }
   align-items: center;
   gap: 0.15rem;
   font-family: "Diatype Variable", sans-serif;
-  font-size: 0.9rem;
+  font-size: 0.78rem;
   font-style: normal;
   font-weight: 400;
   line-height: 1.35;
@@ -302,7 +717,7 @@ a:active { opacity: 0.7; }
   line-height: 1.25;
   letter-spacing: -0.02em;
   color: rgba(0, 0, 0, 0.85);
-  margin: 0.35rem 0 0 0;
+  margin: 0;
   text-align: left;
 }
 
@@ -372,6 +787,47 @@ h2 {
 
 .intro-lede > .lede-line + .lede-line {
   margin-top: var(--intro-line-gap);
+}
+
+/* Agency + client lines: smaller, in the sans */
+/* Same sizes as the Threads byline: 0.9rem text, name at 1.08em */
+.lede-line--meta {
+  font-family: "Diatype Variable", sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+/* Label on top, avatar + name underneath */
+.intro-meta .lede-line--meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.intro-lede > .lede-line--meta + .lede-line--meta {
+  margin-top: 1.1rem;
+}
+
+.lede-line--meta .lede-title {
+  font-style: normal;
+  font-weight: 500;
+  font-size: 1.08em;
+}
+
+.lede-line--meta .lede-icon {
+  --lede-icon: 1.35em;
+  border-radius: 5px;
+}
+
+.lede-line--meta .lede-mark .lede-icon {
+  vertical-align: -0.3em;
+  margin-right: 0.3em;
+}
+
+.lede-line--meta .lede-link::before {
+  border-radius: 6px;
 }
 
 .lede-link {
@@ -455,8 +911,10 @@ h2 {
   box-sizing: border-box;
 }
 
-.lede-icon--studio {
+/* Circular, like the Studio Apt Instagram avatar */
+.lede-icon.lede-icon--studio {
   background: #111;
+  border-radius: 50%;
 }
 
 .lede-icon--coworking {
@@ -497,166 +955,83 @@ hr {
 .section-title {
   font-family: "Diatype Variable", sans-serif;
   font-weight: 400;
-  font-size: 0.72rem;
-  line-height: 1.2;
-  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+  line-height: 1.35;
   color: rgba(0, 0, 0, 0.85);
   margin-top: 0;
   margin-bottom: 1.25rem;
 }
 
-.section-title--highlights {
-  margin-top: var(--page-pad-top);
-}
-
-.clients-grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  align-items: start;
-  width: 100%;
-  max-width: 100%;
-  column-gap: clamp(0.75rem, 2vw, 2rem);
-  row-gap: clamp(1rem, 2.5vw, 1.25rem);
-  margin: 0 0 clamp(1.5rem, 4vw, 2.5rem);
-}
-
-.client-card {
-  position: relative;
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  width: 100%;
-  min-width: 0;
-  gap: 0.35rem 0.5rem;
-  text-align: left;
-  text-decoration: none;
-  padding-bottom: 0.25rem;
-  overflow: visible;
-}
-
-.client-icon {
-  --icon-size: 25px;
-  position: relative;
+.drawer-toggle {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: var(--icon-size);
-  height: var(--icon-size);
-  margin: 0;
+  gap: 0.6rem;
+  width: fit-content;
+  /* Larger hit area; the highlight stays tight to the label like other links */
+  margin: -0.75rem auto 0;
+  padding: 0.75rem;
+  background-clip: content-box;
+  cursor: pointer;
+  list-style: none;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: background-color 0.15s ease;
+}
+
+.drawer-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.drawer-toggle:focus-visible {
+  outline: none;
+  background-color: var(--link-highlight);
+}
+
+@media (hover: hover) {
+  .drawer-toggle:hover {
+    background-color: var(--link-highlight);
+  }
+}
+
+.drawer-icon {
+  position: relative;
+  width: 0.6rem;
+  height: 0.6rem;
   flex-shrink: 0;
-  /* Apple continuous-corner approximation */
-  border-radius: calc(var(--icon-size) * 0.2237);
-  overflow: hidden;
-  isolation: isolate;
-  background: #e8e8ed;
-  border: none;
-  box-shadow: none;
+}
+
+.drawer-icon::before,
+.drawer-icon::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 0.5px);
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.client-card:hover .client-icon {
-  transform: translateY(-1px) scale(1.03);
-  box-shadow: none;
+.drawer-icon::after {
+  transform: rotate(90deg);
 }
 
-.client-icon--round {
-  border-radius: 50%;
+.drawer[open]:not(.is-closing) .drawer-icon::after {
+  transform: rotate(0deg);
 }
 
-.client-card img {
-  width: 100%;
-  height: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: 0;
-  margin-bottom: 0;
-  pointer-events: none;
-  display: block;
-  background: transparent;
-  position: relative;
-  z-index: 1;
+/* flow-root keeps the timeline margin inside the animated height */
+.drawer-panel {
+  display: flow-root;
 }
 
-.client-card img.app-icon {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 0;
-}
-
-.client-card:hover,
-.client-card:focus-visible {
-  z-index: 3;
-}
-
-.client-meta {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  flex-shrink: 0;
-}
-
-.client-name {
-  font-family: "Diatype Variable", sans-serif;
-  font-weight: 450;
-  font-size: 0.85rem;
-  color: rgba(0, 0, 0, 0.85);
-  display: block;
-  margin: 0;
-  line-height: 1.25;
-  text-align: left;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-
-.client-date {
-  font-family: "Diatype Variable", sans-serif;
-  font-style: normal;
-  font-size: 0.7rem;
-  color: rgba(0, 0, 0, 0.55);
-  display: block;
-  margin-top: 0.15rem;
-  line-height: 1.2;
-  text-align: left;
-}
-
-.client-desc {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  z-index: 4;
-  width: auto;
-  max-width: min(20rem, 100%);
-  margin: 0.4rem 0 0;
-  padding: 0;
-  font-family: "Guyot Text", Georgia, serif;
-  font-size: 0.95rem;
-  line-height: 1.25;
-  color: rgba(0, 0, 0, 0.85);
-  text-align: left;
-  overflow-wrap: anywhere;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity 0.18s ease, visibility 0.18s ease;
-}
-
-.client-card:last-child .client-desc {
-  left: 0;
-  right: auto;
-  text-align: left;
-}
-
-.client-card:hover .client-desc,
-.client-card:focus-visible .client-desc {
-  opacity: 1;
-  visibility: visible;
+.drawer-panel .timeline {
+  margin-top: 0.5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .client-icon,
-  .client-desc {
+  .drawer-icon::before,
+  .drawer-icon::after {
     transition: none;
   }
 }
@@ -688,7 +1063,7 @@ hr {
   margin-bottom: 0;
 }
 
-.timeline-item img {
+.timeline-item > img {
   position: absolute;
   left: -1.75rem;
   top: 0.15em;
@@ -699,6 +1074,49 @@ hr {
   display: block;
   background: #fff;
   box-shadow: 0 0 0 3px #fff;
+}
+
+.timeline-item--dot::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.2rem - 2px);
+  top: 0.45em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.85);
+  box-shadow: 0 0 0 4px #fff;
+}
+
+.timeline-sub {
+  margin-top: 0.75rem;
+}
+
+.timeline-mark {
+  white-space: nowrap;
+}
+
+.timeline-icon {
+  display: inline-block;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-right: 0.3em;
+  vertical-align: -0.24em;
+  border-radius: 22.37%;
+  overflow: hidden;
+  background: #e8e8ed;
+}
+
+.timeline-icon--round {
+  border-radius: 50%;
+}
+
+.timeline-icon img,
+.timeline-icon video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
 }
 
 .timeline-date {
@@ -716,36 +1134,171 @@ hr {
   margin-top: 0.15rem;
 }
 
-.bg-testimonials {
+/* Tool icons in black and white */
+.tools-list img {
+  filter: grayscale(1);
+}
+
+/* One-colour square icons: no tile, no rounding, no shrink */
+.tools-list.tools-list--rune .tool-slot {
+  width: auto;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+  transform: none;
+}
+
+.tools-list.tools-list--rune .tool-slot img {
+  display: block;
+  width: auto;
+  height: 100%;
+  border-radius: 0;
+  filter: none;
+}
+
+/* 31 tools (Zig-Zag takes two slots): four full rows of eight */
+.tools-list.tools-list--rune {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
-  gap: clamp(1.5rem, 4vw, 2.5rem);
-  align-items: start;
-  margin-top: clamp(3rem, 8vw, 7rem);
+  grid-template-columns: repeat(8, auto);
+  justify-items: center;
+  align-items: center;
+}
+
+/* Hovering a tool shows its name in a black tag, like the project names */
+.tools-list.tools-list--rune .tool-slot {
+  position: relative;
+}
+
+.tools-list--rune .tool-slot::after {
+  content: attr(data-name);
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  z-index: 5;
+  padding: 0.25em 0.6em 0.3em;
+  border-radius: 3px;
+  background: #000;
+  color: #fff;
+  font-family: "Diatype Variable", sans-serif;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 2px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.tools-list--rune .tool-slot:hover::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Tool icons sit between the headline and the agency lines */
+.tools-list.tools-list--grid {
+  gap: 3px;
+  margin-bottom: 2.75rem;
+}
+
+/* Eight across only just fits the desktop column, so the icons sit a
+   pixel apart side to side */
+.tools-list.tools-list--grid.tools-list--rune {
+  column-gap: 1px;
+}
+
+/* Agency + client lines, between the photo row and Backstory */
+.intro-meta {
+  margin-top: 1.75rem;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.tools-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem;
+  list-style: none;
+}
+
+.tool-slot {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 22.37%;
+  background: #e8e8ed;
+}
+
+/* Empty slots match the visible size of a macOS icon, which fills ~80% of its box */
+.tool-slot:not(.tool-slot--icon) {
+  transform: scale(0.8);
+}
+
+/* macOS app icons carry their own shape and padding */
+.tool-slot--icon {
+  border-radius: 0;
+  background: none;
+}
+
+.tool-slot--icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Square web icons: shrink and round them to sit with the macOS icons */
+.tool-slot--web {
+  transform: scale(0.8);
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.tool-slot--web img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Bare logos (no tile of their own) get breathing room */
+.tool-slot--padded {
+  padding: 0.22rem;
+}
+
+.tool-slot--padded img {
+  object-fit: contain;
+}
+
+.backstory {
+  max-width: 36rem;
+  margin: var(--page-pad-top) auto 0;
   min-width: 0;
 }
 
-.bg-testimonials > * > hr {
-  margin-top: 3.5rem;
-}
-
-.bg-col {
-  padding-right: 1.5rem;
-}
-
-.testimonials-col {
-  padding-top: calc(0.72rem * 1.2 + 1.25rem);
-}
-
-.bg-col .timeline-item:last-child {
-  margin-bottom: 0;
-}
-
 .testimonials {
+  min-width: 0;
   display: grid;
   grid-template-columns: 1fr;
   gap: 3.5rem;
   margin: 0;
+}
+
+/* One at a time, stacked in the same cell so the height never changes.
+   The padding lines it up with the Threads block on the other side. */
+.testimonials.is-cycling {
+  gap: 0;
+  padding-top: 0.55rem;
+}
+
+.testimonials.is-cycling .testimonial {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.testimonials.is-cycling .testimonial.is-active {
+  visibility: visible;
 }
 
 .testimonial-quote {
@@ -756,13 +1309,20 @@ hr {
   margin-bottom: 0.35rem;
 }
 
+/* Attribution in the sans label style (matches .section-title) */
 .testimonial-author {
-  font-size: 12px;
+  font-family: "Diatype Variable", sans-serif;
+  font-size: 0.78rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.35;
+  color: rgba(0, 0, 0, 0.85);
   margin-bottom: 0.75rem;
 }
 
 .testimonial-logos {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.75rem;
   align-items: center;
 }
@@ -813,18 +1373,69 @@ hr {
   color: inherit;
 }
 
-.closing-prompt {
+/* Email link, top right of the page */
+.top-email {
+  position: absolute;
+  top: calc(20px - 0.3rem);
+  /* Same 20px inset from the right edge as from the top */
+  right: 20px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.5rem;
+  margin-right: -0.5rem;
+  border-radius: 6px;
   font-family: "Diatype Variable", sans-serif;
   font-size: 0.9rem;
-  margin-top: 0.45rem;
-  margin-bottom: 0;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.closing-prompt a {
-  color: inherit;
+.top-email:hover,
+.top-email:focus-visible {
+  color: #000;
+  background: var(--link-highlight);
+}
+
+/* Backstory drawer at the top of the page: toggle in the top-left corner,
+   mirroring Email; the panel opens above the logo and pushes the page down */
+.backstory--top {
+  max-width: calc(36rem + 2 * var(--page-pad-x));
+  margin: 0 auto;
+  padding: 0 var(--page-pad-x);
+}
+
+.drawer-toggle.drawer-toggle--corner {
+  position: absolute;
+  top: calc(20px - 0.3rem);
+  left: 20px;
+  z-index: 2;
+  gap: 0.4rem;
+  margin: 0 0 0 -0.5rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: 6px;
+  background-clip: border-box;
+  font-family: "Diatype Variable", sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  color: rgba(0, 0, 0, 0.85);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.drawer-toggle--corner .drawer-icon {
+  width: 0.7rem;
+  height: 0.7rem;
+}
+
+/* Room for the corner links above the timeline, and below it before the logo */
+.backstory--top .drawer-panel .timeline {
+  margin: 4.5rem 0 2.5rem;
 }
 
 .footer {
+  text-align: center;
   font-family: "Diatype Variable", sans-serif;
   font-size: 0.75rem;
   color: inherit;
@@ -844,113 +1455,12 @@ hr {
     --intro-gap: clamp(1.25rem, 3vw, 3rem);
   }
 
-  .clients-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    row-gap: 1.75rem;
-  }
-
-  .intro {
-    grid-template-columns: minmax(0, 44%) minmax(0, 1fr);
-    align-items: start;
-  }
-
-  .intro-portrait {
-    justify-content: flex-start;
-  }
-
-  .portrait-figure {
-    align-items: flex-start;
-  }
-
-  .intro-header {
-    padding-top: 0;
-    padding-right: 0;
-    min-height: 0;
-  }
-
-  .client-card {
-    flex-wrap: wrap;
-    align-items: flex-start;
-  }
-
-  .client-meta {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .client-desc {
-    flex: 0 0 100%;
-    position: static;
-    width: 100%;
-    max-width: 100%;
-    max-height: 0;
-    margin: 0;
-    opacity: 0;
-    overflow: hidden;
-    pointer-events: none;
-    transition: opacity 0.18s ease, max-height 0.22s ease, margin 0.18s ease;
-  }
-
-  .client-card:hover .client-desc,
-  .client-card:focus-visible .client-desc {
-    max-height: 8rem;
-    margin-top: 0.4rem;
-    opacity: 1;
+  .side {
+    min-height: 23rem;
   }
 }
 
 @media (max-width: 900px) {
-  .intro {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto;
-    grid-template-areas:
-      "header"
-      "portrait"
-      "threads";
-    gap: 1.5rem;
-  }
-
-  .intro-portrait {
-    padding-left: 0;
-    justify-content: flex-start;
-  }
-
-  .portrait-figure {
-    align-items: flex-start;
-  }
-
-  .intro-header {
-    padding-top: 0;
-    padding-right: 0;
-  }
-
-  .threads-post {
-    align-self: flex-start;
-    margin: 0 0 0 -1rem;
-  }
-
-  .clients-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem 1rem;
-  }
-
-  .bg-testimonials {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-  }
-
-  .bg-col {
-    padding-right: 0;
-  }
-
-  .testimonials-col {
-    padding-top: 0;
-  }
-
-  .testimonials {
-    gap: 2rem;
-  }
-
   .contact-row {
     grid-template-columns: 1fr;
     gap: 1.25rem;
@@ -962,52 +1472,468 @@ hr {
   }
 }
 
+@media (min-width: 901px) {
+  .side--left {
+    text-align: right;
+  }
+
+  .side--left .based-image {
+    margin-left: auto;
+  }
+
+  /* Facts stack in one column on a shared center line, pushed toward the photo */
+  .side-facts {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .side--left .side-facts {
+    margin-left: auto;
+  }
+
+  /* Left column: facts run its full width, right-aligned like the quote
+     below, so the tools wrap across it in fewer rows */
+  .side--left .side-facts {
+    width: 100%;
+    align-items: flex-end;
+  }
+
+  .side--left .side-fact--tools {
+    align-self: stretch;
+    text-align: right;
+  }
+
+  .side--left .tools-list--grid {
+    justify-content: flex-end;
+  }
+
+  /* Right column: everything left-aligned, mirroring the left column */
+  .side--right .side-facts {
+    width: 100%;
+    align-items: flex-start;
+  }
+
+  .side--right .side-fact {
+    text-align: left;
+  }
+
+  .side--right .side-fact .sign-image {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+
+  .side-fact .based-image,
+  .side-fact .sign-image,
+  .side-fact .fact-slot,
+  .side-fact .gram-stack,
+  .side-fact .practice-link,
+  .side-fact .tools-list--grid {
+    margin-bottom: 1.75rem;
+  }
+
+  .side--left .testimonial-logos {
+    justify-content: flex-end;
+  }
+
+  /* Side columns run the full row height, with their last block
+     (testimonial / Threads post) sitting on the photo's bottom edge */
+  .intro-portrait {
+    align-self: end;
+  }
+
+  /* Project reel stays inside its own column, clear of the side columns */
+  .intro-portrait.project-reel {
+    width: 100%;
+  }
+
+  .side {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .side--left .testimonials,
+  .side--right .threads-post {
+    margin-top: auto;
+  }
+
+  /* Facts fill the space above the bottom block; the second fact (Tools /
+     Design Practice) sits centred between the first fact and that block */
+  .side .side-facts {
+    flex: 1 1 auto;
+    padding-bottom: 1.75rem;
+  }
+
+  .side .side-facts > .side-fact:nth-child(2) {
+    margin-block: auto;
+  }
+
+  .side .side-facts > .side-fact:nth-child(2) .tools-list--grid,
+  .side .side-facts > .side-fact:nth-child(2) .practice-link {
+    margin-bottom: 0;
+  }
+
+  /* The post's hover padding would otherwise lift its text off the edge */
+  .side--right .threads-post {
+    margin-bottom: -0.65rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .intro {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "portrait"
+      "lfacts"
+      "rfacts"
+      "quotes"
+      "threads";
+    gap: 1.5rem;
+  }
+
+  /* Phones: unwrap both side columns so their parts can interleave:
+     Based in + Tools, then Sign + Full Portfolio, then quotes, then Threads */
+  .side {
+    display: contents;
+  }
+
+  .side--left .side-facts { grid-area: lfacts; }
+  .side--right .side-facts { grid-area: rfacts; }
+  .side--left .testimonials { grid-area: quotes; }
+  .side--right .threads-post { grid-area: threads; }
+
+  .intro-portrait {
+    justify-self: center;
+    width: 100%;
+  }
+
+  .testimonials {
+    gap: 2rem;
+  }
+
+  .side {
+    min-height: 0;
+  }
+
+  /* Right column stays left-aligned on phones too */
+  .side--right .side-facts {
+    justify-content: flex-start;
+  }
+
+  .side--right .side-fact {
+    text-align: left;
+  }
+
+  .side--right .side-fact .sign-image {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  /* Room for a 4-line post so rotation doesn't shift the page */
+  .threads-quote {
+    min-height: 5em;
+  }
+
+  .backstory {
+    margin-top: 2.5rem;
+  }
+}
+
 @media (max-width: 600px) {
   :root {
     --intro-lede-size: clamp(1.32rem, 6.8vw, 1.65rem);
     --lede-icon-size: clamp(1.5rem, 6.8vw, 1.9rem);
   }
 
-  .clients-grid {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
+  .tools-list {
+    gap: 0.4rem;
   }
 
-  .client-card {
-    align-items: flex-start;
-    padding-bottom: 0.75rem;
-  }
-
-  .client-name {
-    font-size: 0.9rem;
+  .tool-slot {
+    width: 1.375rem;
+    height: 1.375rem;
   }
 
   .timeline {
     padding-left: 1.5rem;
   }
 
-  .timeline-item img {
+  .timeline-item > img {
     left: -1.5rem;
+  }
+
+  .timeline-item--dot::before {
+    left: calc(-0.95rem - 2px);
   }
 }
 
-@media (hover: none), (pointer: coarse) {
-  .client-desc {
-    position: static;
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    margin-top: 0.35rem;
-    max-width: 100%;
+/* Phones: each pair of facts (Based in + Tools, Sign + Full Portfolio)
+   sits side by side in two centered columns */
+@media (max-width: 900px) {
+  .side .side-facts {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    align-items: start;
+    column-gap: clamp(1.5rem, 7vw, 2.5rem);
   }
 
-  .client-card:last-child .client-desc {
-    left: auto;
-    right: auto;
-    text-align: left;
+  .side .side-facts > .side-fact,
+  .side--right .side-facts > .side-fact {
+    text-align: center;
   }
 
-  .client-card:hover .client-icon {
-    transform: none;
+  .side .side-fact .based-image,
+  .side .side-fact .sign-image,
+  .side--right .side-fact .sign-image {
+    margin: 0 auto;
+  }
+
+  .side .side-fact .sign-image {
+    width: 9rem;
+  }
+
+  .side .side-fact .tools-list--grid,
+  .side .side-fact .practice-link {
+    margin-bottom: 0;
+  }
+
+  .side .side-fact .tools-list--grid {
+    justify-content: center;
+  }
+}
+
+/* Phones: more room between the rows, and the quotes centred */
+@media (max-width: 900px) {
+  /* Sign + Full Portfolio row, and the quotes, sit further apart */
+  .side--right .side-facts {
+    margin-top: 1.5rem;
+  }
+
+  .side--left .testimonials {
+    margin-top: 1.5rem;
+    text-align: center;
+  }
+
+  .side--left .testimonials .testimonial-quote,
+  .side--left .testimonials .testimonial-author {
+    text-align: center;
+  }
+
+  .side--left .testimonial-logos {
+    justify-content: center;
+  }
+
+  /* Threads post: centred under the testimonial, with room above it */
+  .side--right .threads-post {
+    justify-self: center;
+    align-items: center;
+    margin: 2.5rem auto 0;
+    text-align: center;
+  }
+
+  .side--right .threads-post .threads-quote {
+    text-align: center;
+  }
+
+  .side--right .threads-post .threads-quote .hang {
+    margin-left: 0;
+  }
+}
+
+/* From: (New Castle) sits to the left of Based in: (NY), both marks the same height */
+.side-fact-pair {
+  display: flex;
+  align-items: flex-start;
+  gap: 0 clamp(1.25rem, 2.5vw, 2.5rem);
+}
+
+/* Phones: From + Based in share their own centred row, Tools goes below */
+@media (max-width: 900px) {
+  .side .side-facts > .side-fact-pair {
+    grid-column: 1 / -1;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .side .side-facts > .side-fact--tools {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Keystone mark (links to New Castle), same height as the NY one */
+.from-link {
+  display: block;
+}
+
+/* Close button at the bottom right of the open Experience panel */
+/* No positioned ancestor, so right: 20px lines it up with the email link
+   (same inset and padding); it keeps its spot under the timeline and is
+   lifted so its text sits on the last line of the timeline */
+.drawer-close {
+  position: absolute;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 -0.5rem 0 0;
+  transform: translateY(calc(-100% - 2.15rem));
+  padding: 0.3rem 0.5rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font-family: "Diatype Variable", sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  color: rgba(0, 0, 0, 0.85);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.drawer-close:hover,
+.drawer-close:focus-visible {
+  color: #000;
+  background: var(--link-highlight);
+}
+
+/* The Zig-Zag wordmark sits in one slot, the same width as the icons,
+   centred vertically in its row */
+.tools-list.tools-list--rune .tool-slot--wordmark {
+  justify-self: center;
+  align-self: center;
+  display: flex;
+  align-items: center;
+}
+
+.tools-list.tools-list--rune .tool-slot--wordmark img {
+  width: 24px !important;
+  height: auto !important;
+}
+
+/* Wide marks (Zig-Zag, Are.na) are drawn a bit smaller than the icons,
+   keeping their proportions */
+.tools-list.tools-list--rune .tool-slot--wordmark img,
+.tools-list.tools-list--rune .tool-slot--small img {
+  width: auto;
+  height: 1.125rem;
+}
+
+
+/* Char class: troll pencil toppers under the Sign, linking to Millennials */
+.char-link {
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+.char-image {
+  display: block;
+  width: auto;
+  height: 5rem;
+  mix-blend-mode: multiply;
+}
+
+@media (min-width: 901px) {
+  /* Right column is left-aligned */
+  .side--right .char-link {
+    margin: 0 0 1.75rem;
+  }
+}
+
+@media (max-width: 900px) {
+  /* Phones: Sign and Char class stack in the first column, beside Full Portfolio */
+  .side--right .side-fact--char {
+    margin-top: 1.5rem;
+  }
+
+  .side--right .char-image {
+    height: 4.5rem;
+  }
+
+  /* Centred like the other facts on phones */
+  .side--right .side-fact-stack > .side-fact {
+    text-align: center;
+  }
+
+  .side--right .side-fact-stack .sign-image,
+  .side--right .side-fact-stack .char-link {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Phones: From + Based in, then Sign + Char class, then Tools, then Full
+   Portfolio, each on its own centred row */
+@media (max-width: 900px) {
+  .intro {
+    grid-template-areas:
+      "header"
+      "portrait"
+      "places"
+      "signs"
+      "tools"
+      "practice"
+      "quotes"
+      "threads";
+  }
+
+  .side .side-facts {
+    display: contents;
+  }
+
+  .side .side-facts > .side-fact-pair {
+    grid-area: places;
+    justify-self: center;
+    margin: 0;
+  }
+
+  .side--right .side-facts > .side-fact-stack {
+    grid-area: signs;
+    justify-self: center;
+    display: flex;
+    align-items: flex-start;
+    gap: 0 clamp(1.5rem, 7vw, 2.5rem);
+    margin-top: 0.75rem;
+  }
+
+  .side--right .side-fact-stack > .side-fact--char {
+    margin-top: 0;
+  }
+
+  .side .side-facts > .side-fact--tools {
+    grid-area: tools;
+    justify-self: center;
+    margin-top: 0.75rem;
+  }
+
+  .side--right .side-facts > .side-fact--practice {
+    grid-area: practice;
+    justify-self: center;
+    text-align: center;
+    margin-top: 0.75rem;
+  }
+
+  .side--right .side-fact--practice .practice-link {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Breathing room between the tool icons and under the Tools label */
+  .side .side-fact--tools .section-title {
+    margin-bottom: 1.6rem;
+  }
+
+  .tools-list.tools-list--grid.tools-list--rune {
+    gap: 7px 6px;
+  }
+
+  .side--left .testimonials {
+    margin-top: 1.5rem;
   }
 }
