@@ -3,12 +3,14 @@
   src: url("https://type.cargo.site/files/GuyotText-Regular.woff") format("woff");
   font-style: normal;
   font-weight: normal;
+  font-display: swap;
 }
 @font-face {
   font-family: "Guyot Text";
   src: url("https://type.cargo.site/files/GuyotText-Italic.woff") format("woff");
   font-style: italic;
   font-weight: normal;
+  font-display: swap;
 }
 @font-face {
   font-family: "Diatype Variable";
