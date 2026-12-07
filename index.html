@@ -94,18 +94,19 @@
 
   <!-- Canonical URL -->
   <link rel="canonical" href="https://www.gagesalzano.com/">
+  <!-- Profiles (not shown on the page) -->
+  <link rel="me" href="https://www.linkedin.com/in/gagesalzano/">
   
   <!-- Stylesheet -->
   <link rel="preload" href="fonts/DalaFlodaArabic-Medium-Web.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/Cargo-DiatypePlusVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/PPEditorialNew-Italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=392">
+  <link rel="stylesheet" href="css/styles.css?v=395">
 </head>
 <body>
 
-<!-- Outside .container so they're inset from the window edge, not the 1400px column -->
+<!-- Outside .container so it's inset from the window edge, not the 1400px column -->
 <div class="top-links">
-  <a class="top-link top-linkedin" href="https://www.linkedin.com/in/gagesalzano/" target="_blank" rel="noopener me" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M8 10.5V17"/><path d="M12 17v-6.5"/><path d="M12 13.5a2.5 2.5 0 0 1 5 0V17"/><circle cx="8" cy="7.3" r="0.4" fill="currentColor"/></svg></a>
   <a class="top-link top-email" href="mailto:me@gagesalzano.com"><span>me@gagesalzano.com</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg></a>
 </div>
 
@@ -261,7 +262,7 @@
         </div>
       </div>
 
-      <a class="threads-post" id="threads-post" href="https://www.threads.com/@gagesalzano/post/Dfr1pQ-ICdZ" target="_blank" rel="noopener">
+      <a class="threads-post" id="threads-post" href="https://www.threads.com/@gagesalzano" target="_blank" rel="noopener">
         <span class="threads-label">
           <span class="threads-byline">shitposting</span>
           <span class="threads-meta">
@@ -269,7 +270,7 @@
             <span class="threads-handle">gagesalzano</span>
           </span>
         </span>
-        <span class="threads-quote" id="threads-quote"><span class="hang">“</span><span class="threads-quote-text" aria-live="polite">did you know Frank Ocean has an italian son named Frankie Jr</span>”</span>
+        <span class="threads-quote" id="threads-quote"><span class="hang">“</span><span class="threads-quote-text">did you know Frank Ocean has an italian son named Frankie Jr</span>”</span>
       </a>
     </div>
 
@@ -539,10 +540,29 @@
   reel.addEventListener("focusout", function () { paused = false; });
 
   var phone = window.matchMedia("(max-width: 900px)");
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)");
   setInterval(function () {
     if (phone.matches) return; // phones get a swipe carousel instead
+    if (still.matches) return; // reduced motion: the pile stays put
     if (!paused && !document.hidden) land(pile[pile.length - 1]);
   }, 3000);
+})();
+
+// Reduced motion: hold every video on its first frame instead of looping
+(function () {
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function apply() {
+    document.querySelectorAll("video[autoplay]").forEach(function (v) {
+      if (still.matches) {
+        v.pause();
+        v.currentTime = 0;
+      } else if (v.paused) {
+        v.play().catch(function () {});
+      }
+    });
+  }
+  apply();
+  if (still.addEventListener) still.addEventListener("change", apply);
 })();
 
 // Hovering the pile spreads all the projects across almost the whole
@@ -712,7 +732,6 @@
       function showPost(index) {
         var post = posts[index];
         quoteText.textContent = post.text.replace(/\s+/g, " ").trim();
-        postLink.href = post.url;
       }
 
       showPost(0);
