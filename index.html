@@ -111,7 +111,7 @@
   <link rel="preload" href="fonts/DalaFlodaArabic-Medium-Web.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/Cargo-DiatypePlusVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/PPEditorialNew-Italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=395">
+  <link rel="stylesheet" href="css/styles.css?v=396">
 </head>
 <body>
 
@@ -236,15 +236,15 @@
           <span class="reel-label">Legacy Pro Rodeo / Bar L5<span class="reel-desc">Posters and matchup cards for a rodeo production company</span></span>
         </a>
         <a class="reel-slide" href="https://www.atletico.pt/en">
-          <span class="reel-media reel-media--shot"><video data-src="images/projects/atletico.mp4" data-src-phone="images/projects/atletico-m.mp4" poster="images/projects/atletico-poster.webp" autoplay muted loop playsinline preload="none" aria-label="Scrolling through the Atlético CP website"></video></span>
+          <span class="reel-media reel-media--shot" style="background-image: url(images/projects/atletico-poster.webp)"><video data-src="images/projects/atletico.mp4" data-src-phone="images/projects/atletico-m.mp4" poster="images/projects/atletico-poster.webp" autoplay muted loop playsinline preload="none" aria-label="Scrolling through the Atlético CP website"></video></span>
           <span class="reel-label">Atlético CP Website<span class="reel-desc">Site for Atlético Clube de Portugal, Lisbon&rsquo;s local football club</span></span>
         </a>
         <a class="reel-slide" href="https://www.curvapt.com/">
-          <span class="reel-media reel-media--shot"><video data-src="images/projects/curva.mp4" data-src-phone="images/projects/curva-m.mp4" poster="images/projects/curva-poster.webp" autoplay muted loop playsinline preload="none" aria-label="Scrolling through the Curva website"></video></span>
+          <span class="reel-media reel-media--shot" style="background-image: url(images/projects/curva-poster.webp)"><video data-src="images/projects/curva.mp4" data-src-phone="images/projects/curva-m.mp4" poster="images/projects/curva-poster.webp" autoplay muted loop playsinline preload="none" aria-label="Scrolling through the Curva website"></video></span>
           <span class="reel-label">Curva Website<span class="reel-desc">Site for Curva, the food &amp; hospitality space inside Atlético CP&rsquo;s stadium in Lisbon</span></span>
         </a>
         <a class="reel-slide" href="https://www.coworking.fyi/">
-          <span class="reel-media reel-media--shot"><video data-src="images/projects/coworking.mp4" data-src-phone="images/projects/coworking-m.mp4" poster="images/projects/coworking-poster.webp" autoplay muted loop playsinline preload="none" aria-label="Moving around the Co–Working website"></video></span>
+          <span class="reel-media reel-media--shot" style="background-image: url(images/projects/coworking-poster.webp)"><video data-src="images/projects/coworking.mp4" data-src-phone="images/projects/coworking-m.mp4" poster="images/projects/coworking-poster.webp" autoplay muted loop playsinline preload="none" aria-label="Moving around the Co–Working website"></video></span>
           <span class="reel-label">Co–Working Website<span class="reel-desc">Interactive site for CO&mdash;WORKING, New York: productivity through atmosphere</span></span>
         </a>
       </div>
@@ -578,36 +578,38 @@
 // Project videos load only when needed, so they don't compete with the
 // first paint: the top card's video loads with the page, the others when
 // their card comes to the top or the pile spreads. Phones get smaller
-// versions, downloaded one after another in the background once the page
-// has loaded, so each plays straight away when its card slides into view.
-// Reduced motion keeps the posters instead.
+// versions, which start streaming as soon as the page has loaded so each
+// is playing by the time its card slides into view; the poster sits behind
+// each video so a card is never blank. Reduced motion keeps the posters.
 (function () {
   var box = document.querySelector(".reel-slides");
   if (!box) return;
   var still = window.matchMedia("(prefers-reduced-motion: reduce)");
   var phone = window.matchMedia("(max-width: 900px)");
-  var ready = {};   // phone file -> blob URL, once fully downloaded
-  var pending = {}; // phone file -> download in progress
 
-  function phoneSrc(v) {
-    return phone.matches ? v.getAttribute("data-src-phone") : null;
-  }
-
-  function start(v, src) {
-    if (!v.hasAttribute("data-src")) return;
-    v.src = src;
+  function start(v) {
+    if (!v || !v.hasAttribute("data-src") || still.matches) return;
+    var full = v.getAttribute("data-src");
+    var small = phone.matches && v.getAttribute("data-src-phone");
     v.removeAttribute("data-src");
+    if (small) {
+      // If the small file fails, fall back to the full one
+      v.addEventListener("error", function retry() {
+        v.removeEventListener("error", retry);
+        v.src = full;
+        v.play().catch(function () {});
+      });
+    }
     v.preload = "auto";
+    v.src = small || full;
     v.play().catch(function () {});
   }
 
   function load(slide) {
-    var v = slide && slide.querySelector("video[data-src]");
-    if (!v || still.matches) return;
-    var small = phoneSrc(v);
-    if (small && ready[small]) start(v, ready[small]);
-    else if (small && pending[small]) pending[small].then(function (url) { start(v, url || small); });
-    else start(v, small || v.getAttribute("data-src"));
+    var v = slide && slide.querySelector("video");
+    if (!v) return;
+    if (v.hasAttribute("data-src")) start(v);
+    else if (v.paused && !still.matches) v.play().catch(function () {});
   }
 
   var slides = Array.prototype.slice.call(box.querySelectorAll(".reel-slide"));
@@ -624,30 +626,17 @@
       entries.forEach(function (e) {
         if (e.isIntersecting && phone.matches) load(e.target);
       });
-    });
+    }, { rootMargin: "0px 50% 0px 50%" });
     slides.forEach(function (s) { io.observe(s); });
   }
 
-  // Phones: fetch the small videos in carousel order after the page loads
-  function preload() {
-    if (!phone.matches || still.matches || !window.fetch || !window.URL) return;
-    var saver = navigator.connection && navigator.connection.saveData;
-    if (saver) return;
-    var queue = Array.prototype.slice.call(box.querySelectorAll("video[data-src-phone]"))
-      .map(function (v) { return v.getAttribute("data-src-phone"); });
-    (function next() {
-      var url = queue.shift();
-      if (!url) return;
-      pending[url] = fetch(url)
-        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); })
-        .then(function (b) { ready[url] = URL.createObjectURL(b); return ready[url]; })
-        .catch(function () { return null; });
-      pending[url].then(next);
-    })();
-  }
+  // Phones: start every small video streaming once the page has loaded
   window.addEventListener("load", function () {
-    if ("requestIdleCallback" in window) requestIdleCallback(preload, { timeout: 2000 });
-    else setTimeout(preload, 1000);
+    if (!phone.matches) return;
+    if (navigator.connection && navigator.connection.saveData) return;
+    setTimeout(function () {
+      Array.prototype.forEach.call(box.querySelectorAll("video[data-src-phone]"), start);
+    }, 300);
   });
 })();
 

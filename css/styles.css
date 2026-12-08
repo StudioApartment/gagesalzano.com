@@ -492,6 +492,13 @@ a:active { opacity: 0.7; }
   background: #e2e1dc;
 }
 
+.reel-media--shot {
+  /* The poster also sits behind the video, so the card shows it while the
+     video loads even where the browser doesn't draw the poster itself */
+  background-size: cover;
+  background-position: top center;
+}
+
 .reel-media--shot img,
 .reel-media--shot video {
   object-position: top center;
