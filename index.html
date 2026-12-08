@@ -10,11 +10,9 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-MCFR2HFSX1', {
-      page_title: document.title,
-      page_location: window.location.href,
-      send_page_view: true
-    });
+    // No page_title here: this runs before <title> is parsed, so it would
+    // send an empty title. gtag reads the title itself when the hit goes out
+    gtag('config', 'G-MCFR2HFSX1');
     window.addEventListener('load', function () {
       var go = function () {
         var s = document.createElement('script');
