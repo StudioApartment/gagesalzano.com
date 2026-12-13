@@ -5,17 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>404 - Page Not Found | Gage Salzano</title>
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MCFR2HFSX1"></script>
+  <!-- Google tag (gtag.js): loads straight away in the background, so short
+       visits count too, and only on the live domain, so local previews don't.
+       Keep it below <title>: gtag reads the title when the hit goes out -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-MCFR2HFSX1', {
-      page_title: document.title,
-      page_location: window.location.href,
-      send_page_view: true
-    });
+    if (/(^|\.)gagesalzano\.com$/.test(location.hostname)) {
+      gtag('js', new Date());
+      gtag('config', 'G-MCFR2HFSX1');
+      (function () {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-MCFR2HFSX1';
+        document.head.appendChild(s);
+      })();
+    }
   </script>
 
   <link rel="stylesheet" href="css/styles.css">

@@ -4,29 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- Google tag (gtag.js): queued now, the library loads once the page
-       has finished loading so it doesn't compete with the first paint -->
+  <!-- Primary Meta Tags -->
+  <title>Gage Salzano – Brand Designer &amp; Creative Director, NYC</title>
+
+  <!-- Google tag (gtag.js): loads straight away in the background, so short
+       visits count too, and only on the live domain, so local previews don't.
+       Keep it below <title>: gtag reads the title when the hit goes out -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    // No page_title here: this runs before <title> is parsed, so it would
-    // send an empty title. gtag reads the title itself when the hit goes out
-    gtag('config', 'G-MCFR2HFSX1');
-    window.addEventListener('load', function () {
-      var go = function () {
+    if (/(^|\.)gagesalzano\.com$/.test(location.hostname)) {
+      gtag('js', new Date());
+      gtag('config', 'G-MCFR2HFSX1');
+      (function () {
         var s = document.createElement('script');
         s.async = true;
         s.src = 'https://www.googletagmanager.com/gtag/js?id=G-MCFR2HFSX1';
         document.head.appendChild(s);
-      };
-      if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 3000 });
-      else setTimeout(go, 1500);
-    });
+      })();
+    }
   </script>
-  
-  <!-- Primary Meta Tags -->
-  <title>Gage Salzano – Brand Designer &amp; Creative Director, NYC</title>
+
   <meta name="description" content="Gage Salzano is a New York brand designer and creative director helping people define and magnify their vision through brand strategy, identity, web &amp; animation.">
   <meta name="author" content="Gage Salzano">
   <meta name="robots" content="index, follow">
