@@ -109,7 +109,7 @@
   <link rel="preload" href="fonts/DalaFlodaArabic-Medium-Web.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/Cargo-DiatypePlusVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/PPEditorialNew-Italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=396">
+  <link rel="stylesheet" href="css/styles.css?v=397">
 </head>
 <body>
 
@@ -364,7 +364,7 @@
 
 
 
-    <p class="footer"><span>Copyright 2026 - All Rights (that we still have) Reserved</span> 🇺🇸 🫨</p>
+    <p class="footer"><span>Copyright 2026 - All Rights Reserved - All Wrongs Hidden</span></p>
   </main>
 </div>
 
@@ -659,9 +659,10 @@
     var vh = window.innerHeight;
     var padX = vw * 0.04, padY = vh * 0.06;
     var gap = Math.max(10, Math.min(vw, vh) * 0.018);
-    // Cards are 4:3 plus a 1px border; fit three across and two down
-    var w = Math.min((vw - 2 * padX - 2 * gap) / 3, ((vh - 2 * padY - gap) / 2 - 2) / 0.75);
-    var h = w * 0.75 + 2;
+    // Cards are 36:25, the shape of the site videos (see .reel-media); fit
+    // three across and two down
+    var w = Math.min((vw - 2 * padX - 2 * gap) / 3, ((vh - 2 * padY - gap) / 2) * 36 / 25);
+    var h = w * 25 / 36;
     var top = (vh - (2 * h + gap)) / 2;
     var spots = [];
     for (var i = 0; i < 3; i++) spots.push([(vw - (3 * w + 2 * gap)) / 2 + i * (w + gap), top]);

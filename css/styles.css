@@ -487,7 +487,8 @@ a:active { opacity: 0.7; }
   display: flex;
   align-items: center;
   justify-content: center;
-  aspect-ratio: 4 / 3;
+  /* The shape of the website videos, so none is cropped at the sides */
+  aspect-ratio: 36 / 25;
   overflow: hidden;
   background: #e2e1dc;
 }
